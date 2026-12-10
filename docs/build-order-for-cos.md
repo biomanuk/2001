@@ -4,6 +4,27 @@ COS: this is James's instruction to build. It replaces "Maddie sends on James's 
 
 If anything here cannot be done as written, stop and tell James which step and why. Do not improvise a different design.
 
+## In plain English
+
+Four new bots and one sender. Nothing else in the fleet changes.
+
+1. **Mo Ellis** writes to customers about their work.
+2. **Maddie Keyes** is James's PA: his diary and his sign-offs.
+3. **Penny Worth** does invoices and chasing.
+4. **Checker** reads every email before it goes.
+5. **Sender** is a timer, not a personality. It sends approved emails every 15 minutes.
+
+They are new bots because the current Maddie and Penny profiles are full of "wait for James's GO" and old patches. The old ones are paused, not deleted. Every other bot stays exactly as it is.
+
+How one email moves, using an invoice:
+
+1. Penny writes it as a row in the outbox sheet. She does not send it.
+2. The Checker compares it with the client record: right amount, right person.
+3. Routine: the Checker marks it APPROVED. Needs James: it is marked WAITING FOR JAMES, Maddie pings him, he calls her and says yes, change or no.
+4. The Sender sends it from Penny's mailbox and records the Gmail id.
+
+If anything sticks, James gets an alarm within the hour.
+
 ## What to build
 
 1. **Outbox sheet.** One Google Sheet, one row per email. Columns: No., Client, From, To, Cc, Subject, Body, Attachment link, Needs James, Reason, Must go by, Status, Checked by, Approved by, Gmail id, Sent at. Status values: DRAFTED, FIX, WAITING FOR JAMES, APPROVED, SENT, CLOSED, BLOCKED.
@@ -31,7 +52,13 @@ James's team already has more than one member account. If each member account ha
 
 Then writers cannot send from the customer mailboxes and cannot approve their own rows, and those are real locks. The three alarms stay.
 
-Before building, confirm with the platform Expert: are connections per member account, can bots on Account B read a sheet that Account A's bots write, and does Account B's seat have enough usage to run a routine every 15 minutes? If any answer is no, tell James and build on one account as written.
+James is already on a Team (three seats; james@ is Admin on Ultra, a second seat is on Super). Before building, confirm with the platform Expert:
+
+1. Is that the Team plan you said per-bot connections need? If yes, and each bot can have its own connections, do that on one account and skip the second-account split.
+2. If not: are connections per member account, and when a bot is shared between accounts, whose connections does it use?
+3. Does the Super seat have enough usage to run a routine every 15 minutes?
+
+If the second account is used: nothing on it is shared with any other account, and Mo, Maddie and Penny are not shared into it. If no lock is possible either way, tell James and build on one account as written, with the alarms. Do not wait on this to start the sheet, records, rulebook and profiles.
 
 ## Switching over
 
