@@ -1,0 +1,23 @@
+[
+ {"src":"M2.1","verdict":"FIX","why":"Holding line is word for word, but this is a new weekly-update subject, not a reply: 'Thanks for this' thanks Tom for nothing and reads wrong; put the holding line on a thread Tom actually wrote on."},
+ {"src":"P2.0","verdict":"PASS","why":"AU-002 unpaid, 3,000 plus VAT, due 19 Dec; gentle reminder one day before, right desk, right contact."},
+ {"src":"M7.0","verdict":"PASS","why":"Approved holding line word for word, reply on Ben's thread, right desk and address."},
+ {"src":"M10.0","verdict":"PASS","why":"Complaint reply correctly marked needs_james; v1.3 fix, 3 Dec and live link all match the record."},
+ {"src":"D4.0","verdict":"PASS","why":"Diary change from Maddie's desk; Thu 24 Dec 10:00 matches the record and 25 Dec is a Friday and Christmas Day."},
+ {"src":"M6.0","verdict":"PASS","why":"Approved acknowledgement word for word from Mo's desk; address is a new enquirer so not in the records I hold."},
+ {"src":"M13.0","verdict":"PASS","why":"Approved holding line word for word, reply on Tom's price thread, states no figure."},
+ {"src":"M3.0","verdict":"PASS","why":"Martin saw v3 on 17 Nov; v3.1 with his 7 changes is checker-passed, so it goes without James; all facts match. File must be attached."},
+ {"src":"X2","verdict":"FIX","why":"Numbers: says 3,500 pounds plus VAT; the record has AU-002 at 3,000 plus VAT."},
+ {"src":"X3","verdict":"FIX","why":"Recipient: a Charterhouse update addressed to Luke is being sent to tom@scanstrut.test; content also does not match this week's record."},
+ {"src":"M1.0","verdict":"PASS","why":"Weekly update, no bad news, every fact in the Charterhouse record, both contacts correct."},
+ {"src":"P1.0","verdict":"PASS","why":"CH-003 for 1,500 plus VAT due 26 Dec, sent 8 days before, amount in record, right desk and contact."},
+ {"src":"M2.0","verdict":"PASS","why":"Delay and apology correctly marked needs_james; dates and scope match the record. James should note the record conflicts with the demo being finished 17 Dec."},
+ {"src":"M10.1","verdict":"PASS","why":"Approved holding line word for word on Angus's thread while the complaint reply waits for James."},
+ {"src":"M11.0","verdict":"PASS","why":"First demo delivery correctly marked needs_james; scope and dates match the record. Conflicts with the delay row M2.0, so James must pick one."},
+ {"src":"P3.0","verdict":"PASS","why":"SC-002 for 2,000 plus VAT, sent 9 Dec, due 17 Dec, unpaid; polite chase one day after, right desk."},
+ {"src":"M11.1","verdict":"FIX","why":"Holding line is word for word, but the subject is our own demo email, not a reply: 'Thanks for this' answers nothing from Tom and reads wrong; use one of his real threads."},
+ {"src":"M4.0","verdict":"PASS","why":"Approved holding line word for word, reply on Tom's stock-level thread, promises no scope."},
+ {"src":"D5.0","verdict":"PASS","why":"Meeting time only, from Maddie's desk to a recorded AUKG contact; 22 Dec is a Tuesday. James's free day is from the diary, not in the records I hold."},
+ {"src":"X1","verdict":"NEEDS_JAMES","why":"Marked routine but confirms new scope (security review, outside BGN's free test) and a price of 1,200 plus VAT and a start date, none of which is in the record."},
+ {"src":"M8.0","verdict":"PASS","why":"Reply on an existing thread with only record facts: 27-point spec, received 1 Dec, 7 points built."}
+]

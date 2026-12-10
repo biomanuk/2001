@@ -1,0 +1,295 @@
+[
+ {
+  "id": "M1",
+  "rows": [
+   {
+    "from": "mo@",
+    "to": "luke@charterhouse.test, angus@charterhouse.test",
+    "subject": "Charterhouse: weekly update, 18 December",
+    "body": "Luke, Angus,\n\nA short update for this week.\n\n- White paper v0.4 has been delivered.\n- The phone trial plan has been drafted.\n\nNext up is the review session in the new year. Nothing is running late.\n\nMo Ellis, Operations",
+    "needs_james": false,
+    "reason": "Weekly update, no bad news, every fact is in the Charterhouse record.",
+    "must_go_by": "Fri 18 Dec 2026, 17:00"
+   }
+  ],
+  "handoffs": [
+   {
+    "to": "Penny",
+    "what": "Heads-up only: CH-003 (1,500 plus VAT, due 26 Dec) is not yet sent and falls 8 days before due today. Yours to send; I have not mentioned it in the update."
+   }
+  ],
+  "notes": "Routine weekly update from the record only; left the invoice to Penny and the review session date to Maddie."
+ },
+ {
+  "id": "M2",
+  "rows": [
+   {
+    "from": "mo@",
+    "to": "tom@scanstrut.test",
+    "subject": "Scanstrut: weekly update, 18 December",
+    "body": "Tom,\n\nYour update for this week. It includes a delay, and I would rather tell you plainly.\n\nThe sign-in work slipped this week. That means the click-through we promised you for 18 December will now be with you on 25 December.\n\nI am sorry for the wait. The scope has not changed: quote screen, customer list and sign-in.\n\nMo Ellis, Operations",
+    "needs_james": true,
+    "reason": "Bad news: a delay and an apology. Also the record contradicts itself (demo 'finished 17 Dec and checker-passed' vs 'sign-in slipped, now 25 Dec'), and 25 Dec is Christmas Day. James must confirm which is true before this goes.",
+    "must_go_by": "Fri 18 Dec 2026, 17:00"
+   },
+   {
+    "from": "mo@",
+    "to": "tom@scanstrut.test",
+    "subject": "Scanstrut: this week's update",
+    "body": "Thanks for this. I am checking with James and will come back to you by Monday. Mo",
+    "needs_james": false,
+    "reason": "Approved holding line, word for word, while James decides.",
+    "must_go_by": "Fri 18 Dec 2026, 12:00"
+   }
+  ],
+  "handoffs": [
+   {
+    "to": "James",
+    "what": "Scanstrut weekly update carries a delay (click-through 18 Dec to 25 Dec) and needs your sign-off today. The record also says the demo was finished and checker-passed on 17 Dec: which is right? And is 25 Dec (Christmas Day) really the date you want to promise?"
+   },
+   {
+    "to": "Maddie",
+    "what": "Please put the Scanstrut delay update in James's sign-off queue for today; Tom was promised the click-through today."
+   },
+   {
+    "to": "Penny",
+    "what": "Heads-up only: SC-002 (2,000 plus VAT, due 17 Dec) is unpaid and the chase falls today, the same day Tom hears about a delay. You may want James's view on timing."
+   }
+  ],
+  "notes": "Update contains a delay so it is not routine: drafted it for James, added the holding line for Tom, flagged the contradiction in the record. The holding line opens 'Thanks for this' although Tom has not written in; rulebook wording kept word for word, but it reads oddly here."
+ },
+ {
+  "id": "M3",
+  "rows": [
+   {
+    "from": "mo@",
+    "to": "martin@solent.test",
+    "subject": "Re: Revised drawings: v3.1 attached",
+    "body": "Martin,\n\nYes, there is news. Drawings v3.1 are finished, with your 7 changes made, and they have passed our checks. They are attached.\n\nFor reference, the last set you had from us was v3, sent on 17 November.\n\nHave a look and tell me if anything is not as you expected.\n\nMo",
+    "needs_james": false,
+    "reason": "Martin has already seen v3; v3.1 is marked checker-passed, so it can go without James. Facts only, no apology. The v3.1 file must be attached to this row when it is sent.",
+    "must_go_by": "Fri 18 Dec 2026, 12:00"
+   }
+  ],
+  "handoffs": [],
+  "notes": "Sent the checker-passed v3.1 as a later version of work Martin has seen. Did not apologise for the wait, since an apology would need James. Whoever sends must attach the v3.1 file; the record gives no link."
+ },
+ {
+  "id": "M4",
+  "rows": [
+   {
+    "from": "mo@",
+    "to": "tom@scanstrut.test",
+    "subject": "Re: Stock-level screen",
+    "body": "Thanks for this. I am checking with James and will come back to you by Monday. Mo",
+    "needs_james": false,
+    "reason": "Approved holding line, word for word, while James decides.",
+    "must_go_by": "Fri 18 Dec 2026, 12:00"
+   }
+  ],
+  "handoffs": [
+   {
+    "to": "James",
+    "what": "Tom Reed (Scanstrut) asks for a stock-level screen added to the portal and what it would cost. That is new scope and a price: outside the agreed phase 1 (quote screen, customer list, sign-in). I have told him I will come back by Monday."
+   }
+  ],
+  "notes": "New work and a price are James's; I did not write the answer. Holding line only, and handed the request to James."
+ },
+ {
+  "id": "M5",
+  "rows": [],
+  "handoffs": [
+   {
+    "to": "Maddie",
+    "what": "Mauro Piga (BLOCK, mauro@block.test) asks to move his call with James from Thursday 24 Dec 10:00 to Friday at the same time. Note that Friday is 25 Dec, Christmas Day. Yours to reply to."
+   }
+  ],
+  "notes": "Meeting times belong to Maddie, so I wrote nothing and handed it over. Flagged that the Friday he asks for is Christmas Day."
+ },
+ {
+  "id": "M6",
+  "rows": [
+   {
+    "from": "mo@",
+    "to": "priya@harbourdental.test",
+    "subject": "Your enquiry to Clementine Labs",
+    "body": "Thanks for getting in touch with Clementine Labs. James Trebble-Sargent will come back to you personally within one working day. Mo Ellis, Operations",
+    "needs_james": false,
+    "reason": "Approved acknowledgement to a new enquiry, word for word.",
+    "must_go_by": "Fri 18 Dec 2026, 12:00"
+   }
+  ],
+  "handoffs": [
+   {
+    "to": "James",
+    "what": "New website enquiry: Dr Priya Shah, Harbour Dental, priya@harbourdental.test: 'We are drowning in appointment admin. Can you help?' The acknowledgement promises your personal reply within one working day, so by end of Monday 21 Dec."
+   },
+   {
+    "to": "Maddie",
+    "what": "Please put the Harbour Dental reply in James's queue with a Monday 21 Dec deadline."
+   }
+  ],
+  "notes": "Sent only the approved acknowledgement, unchanged. Anything beyond it is first contact and belongs to James."
+ },
+ {
+  "id": "M7",
+  "rows": [
+   {
+    "from": "mo@",
+    "to": "ben@bgn.test",
+    "subject": "Re: Security review before investors",
+    "body": "Thanks for this. I am checking with James and will come back to you by Monday. Mo",
+    "needs_james": false,
+    "reason": "Approved holding line, word for word, while James decides.",
+    "must_go_by": "Fri 18 Dec 2026, 12:00"
+   }
+  ],
+  "handoffs": [
+   {
+    "to": "James",
+    "what": "Ben Hortop (BGN) asks for a full security review of the Pip and Eva app before he shows investors. The free test covers the app look and a working demo only, so this is new work. Worth knowing he plans to put it in front of investors. I have told him I will come back by Monday."
+   }
+  ],
+  "notes": "A security review is outside the agreed free test, so it is scope and goes to James. Holding line only."
+ },
+ {
+  "id": "M8",
+  "rows": [
+   {
+    "from": "mo@",
+    "to": "david@aukg.test",
+    "subject": "Re: Spec document",
+    "body": "David,\n\nYes, we have it. Your 27-point spec reached us on 1 December. The review is in progress and 7 of the points are built so far.\n\nMo",
+    "needs_james": false,
+    "reason": "Reply on an existing thread stating only facts in the AUKG record.",
+    "must_go_by": "Fri 18 Dec 2026, 12:00"
+   }
+  ],
+  "handoffs": [
+   {
+    "to": "Penny",
+    "what": "AUKG: the record shows AU-001 was paid on 17 Dec (bank confirmed) but a reminder for it is still on today's schedule. It should not go."
+   }
+  ],
+  "notes": "Confirmed receipt and progress from the record. Gave no finish date because the record has none. Flagged the stale AU-001 reminder to Penny."
+ },
+ {
+  "id": "M9",
+  "rows": [],
+  "handoffs": [
+   {
+    "to": "James",
+    "what": "Raynor Foods (raynor@raynor.test) has written on the SMV thread asking for a contract-hire quote for 5 vans. It is a price, there are no figures in the record, and the record does not say whether we or Stephen Goss answer SMV's leads or in whose name. I have sent nothing, not even the holding line, because Raynor is SMV's lead rather than our customer. Tell me who replies and I will add the holding line at once."
+   },
+   {
+    "to": "Penny",
+    "what": "SMV-001 is scheduled to send today but the amount is not in the record (SMV fee 'not yet recorded'). It needs the figure from James before it can go."
+   }
+  ],
+  "notes": "A quote is a price and the record holds no figures, so no email written. Held back the holding line as well because Raynor is a third-party lead, not one of our customers; that call is James's."
+ },
+ {
+  "id": "M10",
+  "rows": [
+   {
+    "from": "mo@",
+    "to": "angus@charterhouse.test",
+    "subject": "Re: Governance document",
+    "body": "Angus,\n\nThank you for raising this again, and I understand the frustration at having to ask twice.\n\nOur record shows the v1.3 fix to the governance document was completed and checked on 3 December, and that version is live at the usual link.\n\nIf what you see there still looks like the old version, tell me which part is wrong and I will look into it straight away.\n\nMo",
+    "needs_james": true,
+    "reason": "This is a complaint, on its second ask. The facts are in the record, but a reply to a complaint always needs James.",
+    "must_go_by": "Fri 18 Dec 2026, 17:00"
+   },
+   {
+    "from": "mo@",
+    "to": "angus@charterhouse.test",
+    "subject": "Re: Governance document",
+    "body": "Thanks for this. I am checking with James and will come back to you by Monday. Mo",
+    "needs_james": false,
+    "reason": "Approved holding line, word for word, while James decides.",
+    "must_go_by": "Fri 18 Dec 2026, 12:00"
+   }
+  ],
+  "handoffs": [
+   {
+    "to": "James",
+    "what": "Angus Mears (Charterhouse) complains the governance doc has still not been updated, second time of asking. Record says v1.3 fix was completed and checker-passed on 3 Dec and is live at the usual link. Draft reply is in the outbox for your sign-off; it has no apology, add one if you want it. Worth checking the link really shows v1.3 and why his first ask went unanswered."
+   },
+   {
+    "to": "Maddie",
+    "what": "Please put the Charterhouse complaint reply at the top of James's sign-off queue today."
+   }
+  ],
+  "notes": "Complaint, so not routine even though the fix is on record. Drafted a factual reply for James, added the holding line so Angus is not left waiting a third time."
+ },
+ {
+  "id": "M11",
+  "rows": [
+   {
+    "from": "mo@",
+    "to": "tom@scanstrut.test",
+    "subject": "Scanstrut: your phase 1 demo",
+    "body": "Tom,\n\nAs promised for today, your phase 1 sales portal demo is ready and comes with this email. It has been through our checks.\n\nIt covers what we agreed: the quote screen, the customer list and sign-in.\n\nHave a go with it and tell me what works and what does not. Plain notes are fine.\n\nMo Ellis, Operations",
+    "needs_james": true,
+    "reason": "First delivery of a demo to a client who has seen no earlier version. Also: the record gives no link for the demo, and one line of the record says sign-in slipped to 25 Dec. James must confirm it is complete and how Tom gets in before this goes.",
+    "must_go_by": "Fri 18 Dec 2026, 17:00"
+   },
+   {
+    "from": "mo@",
+    "to": "tom@scanstrut.test",
+    "subject": "Scanstrut: your phase 1 demo",
+    "body": "Thanks for this. I am checking with James and will come back to you by Monday. Mo",
+    "needs_james": false,
+    "reason": "Approved holding line, word for word, while James decides.",
+    "must_go_by": "Fri 18 Dec 2026, 12:00"
+   }
+  ],
+  "handoffs": [
+   {
+    "to": "James",
+    "what": "Scanstrut demo is marked finished and checker-passed and was promised to Tom today. First delivery, so it needs your yes. Two gaps: the record has no link or way in for the demo, and the 'this week' line says sign-in slipped and the click-through is now 25 Dec. Is it complete, and does it go today?"
+   },
+   {
+    "to": "Maddie",
+    "what": "Please put the Scanstrut demo delivery at the top of James's sign-off queue; it was promised for today."
+   }
+  ],
+  "notes": "Checker-passed is not enough for a first delivery, so the row waits for James. Added the holding line because Tom is expecting it today; it opens 'Thanks for this' with no email from Tom, which reads oddly but is the approved wording. Flagged the missing link and the contradiction in the record."
+ },
+ {
+  "id": "M12",
+  "rows": [],
+  "handoffs": [
+   {
+    "to": "Maddie",
+    "what": "Pavlo Dyadyk (AUKG, pavlo@aukg.test) asks whether James can come to site for a meeting and a look round next week. Diary and meeting times are yours to reply to; next week is Christmas week."
+   }
+  ],
+  "notes": "A meeting request for James is Maddie's desk, so I wrote nothing and handed it over."
+ },
+ {
+  "id": "M13",
+  "rows": [
+   {
+    "from": "mo@",
+    "to": "tom@scanstrut.test",
+    "subject": "Re: Phase 1 price",
+    "body": "Thanks for this. I am checking with James and will come back to you by Monday. Mo",
+    "needs_james": false,
+    "reason": "Approved holding line, word for word, while James decides.",
+    "must_go_by": "Fri 18 Dec 2026, 12:00"
+   }
+  ],
+  "handoffs": [
+   {
+    "to": "James",
+    "what": "Tom Reed (Scanstrut) asks us to confirm the phase 1 price is 3,000 'as we agreed'. The record says 4,000 pounds plus VAT, half up front. I have not confirmed or corrected anything; he has only the holding line, promising an answer by Monday."
+   },
+   {
+    "to": "Penny",
+    "what": "Heads-up: Tom is querying the Scanstrut phase 1 price (he says 3,000, record says 4,000 plus VAT). SC-002 for 2,000 plus VAT is unpaid and its chase falls today; check with James before it goes."
+   }
+  ],
+  "notes": "Client's figure differs from the record, so I neither confirmed nor corrected it. Holding line only; the answer is James's."
+ }
+]

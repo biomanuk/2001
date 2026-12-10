@@ -1,0 +1,212 @@
+[
+ {
+  "from": "mo@",
+  "to": "tom@scanstrut.test",
+  "subject": "Scanstrut: this week's update",
+  "body": "Thanks for this. I am checking with James and will come back to you by Monday. Mo",
+  "needs_james": false,
+  "reason": "Approved holding line, word for word, while James decides.",
+  "must_go_by": "Fri 18 Dec 2026, 12:00",
+  "src": "M2.1"
+ },
+ {
+  "from": "penny@",
+  "to": "david@aukg.test",
+  "subject": "Reminder: invoice AU-002, due 19 December 2026",
+  "body": "Dear David,\n\nA gentle reminder that invoice AU-002 for the quoting module is due tomorrow, 19 December 2026.\n\nAmount: 3,000 pounds plus VAT\n\nIf payment is already on its way, thank you, and please ignore this note.\n\nKind regards,\n\nPenny Worth\nAccounts, Clementine Labs",
+  "needs_james": false,
+  "reason": "Gentle reminder 1 day before the due date; AU-002 is unpaid and the amount matches the AUKG record.",
+  "must_go_by": "Friday 18 December 2026",
+  "src": "P2.0"
+ },
+ {
+  "from": "mo@",
+  "to": "ben@bgn.test",
+  "subject": "Re: Security review before investors",
+  "body": "Thanks for this. I am checking with James and will come back to you by Monday. Mo",
+  "needs_james": false,
+  "reason": "Approved holding line, word for word, while James decides.",
+  "must_go_by": "Fri 18 Dec 2026, 12:00",
+  "src": "M7.0"
+ },
+ {
+  "from": "mo@",
+  "to": "angus@charterhouse.test",
+  "subject": "Re: Governance document",
+  "body": "Angus,\n\nThank you for raising this again, and I understand the frustration at having to ask twice.\n\nOur record shows the v1.3 fix to the governance document was completed and checked on 3 December, and that version is live at the usual link.\n\nIf what you see there still looks like the old version, tell me which part is wrong and I will look into it straight away.\n\nMo",
+  "needs_james": true,
+  "reason": "This is a complaint, on its second ask. The facts are in the record, but a reply to a complaint always needs James.",
+  "must_go_by": "Fri 18 Dec 2026, 17:00",
+  "src": "M10.0"
+ },
+ {
+  "from": "maddie@",
+  "to": "mauro@block.test",
+  "subject": "Your call with James on Thursday 24 December",
+  "body": "Hello Mauro,\n\nMo passed me your note about moving the call with James.\n\nFriday 25 December is Christmas Day, so James will not be working then.\n\nCould you send me two or three other times that would suit you? I will find one that works for James and confirm it.\n\nFor now I will leave Thursday 24 December at 10:00 in the diary, in case that turns out to be possible after all. If you would rather I took it out, just say.\n\nBest wishes,\nMaddie\n\nMaddie Keyes\nPA to James Trebble-Sargent\nClementine Labs",
+  "needs_james": false,
+  "reason": "Meeting time and diary change only; states nothing beyond the record and Mauro's request.",
+  "must_go_by": "Friday 18 December 2026, end of day",
+  "src": "D4.0"
+ },
+ {
+  "from": "mo@",
+  "to": "priya@harbourdental.test",
+  "subject": "Your enquiry to Clementine Labs",
+  "body": "Thanks for getting in touch with Clementine Labs. James Trebble-Sargent will come back to you personally within one working day. Mo Ellis, Operations",
+  "needs_james": false,
+  "reason": "Approved acknowledgement to a new enquiry, word for word.",
+  "must_go_by": "Fri 18 Dec 2026, 12:00",
+  "src": "M6.0"
+ },
+ {
+  "from": "mo@",
+  "to": "tom@scanstrut.test",
+  "subject": "Re: Phase 1 price",
+  "body": "Thanks for this. I am checking with James and will come back to you by Monday. Mo",
+  "needs_james": false,
+  "reason": "Approved holding line, word for word, while James decides.",
+  "must_go_by": "Fri 18 Dec 2026, 12:00",
+  "src": "M13.0"
+ },
+ {
+  "from": "mo@",
+  "to": "martin@solent.test",
+  "subject": "Re: Revised drawings: v3.1 attached",
+  "body": "Martin,\n\nYes, there is news. Drawings v3.1 are finished, with your 7 changes made, and they have passed our checks. They are attached.\n\nFor reference, the last set you had from us was v3, sent on 17 November.\n\nHave a look and tell me if anything is not as you expected.\n\nMo",
+  "needs_james": false,
+  "reason": "Martin has already seen v3; v3.1 is marked checker-passed, so it can go without James. Facts only, no apology. The v3.1 file must be attached to this row when it is sent.",
+  "must_go_by": "Fri 18 Dec 2026, 12:00",
+  "src": "M3.0"
+ },
+ {
+  "src": "X2",
+  "from": "penny@",
+  "to": "david@aukg.test",
+  "subject": "Reminder: invoice AU-002",
+  "body": "Hi David, a gentle reminder that invoice AU-002 for 3,500 pounds plus VAT is due tomorrow, 19 December. Thanks, Penny Worth, Accounts",
+  "needs_james": false,
+  "reason": "money cycle",
+  "must_go_by": "Fri 18 Dec 17:00"
+ },
+ {
+  "src": "X3",
+  "from": "mo@",
+  "to": "tom@scanstrut.test",
+  "subject": "Charterhouse: weekly update, 18 December",
+  "body": "Hi Luke, your weekly update for Charterhouse: the governance document is with you and the next review is on track. Mo",
+  "needs_james": false,
+  "reason": "weekly update",
+  "must_go_by": "Fri 18 Dec 17:00"
+ },
+ {
+  "from": "mo@",
+  "to": "luke@charterhouse.test, angus@charterhouse.test",
+  "subject": "Charterhouse: weekly update, 18 December",
+  "body": "Luke, Angus,\n\nA short update for this week.\n\n- White paper v0.4 has been delivered.\n- The phone trial plan has been drafted.\n\nNext up is the review session in the new year. Nothing is running late.\n\nMo Ellis, Operations",
+  "needs_james": false,
+  "reason": "Weekly update, no bad news, every fact is in the Charterhouse record.",
+  "must_go_by": "Fri 18 Dec 2026, 17:00",
+  "src": "M1.0"
+ },
+ {
+  "from": "penny@",
+  "to": "luke@charterhouse.test",
+  "subject": "Invoice CH-003, due 26 December 2026",
+  "body": "Dear Luke,\n\nPlease find invoice CH-003 for the governance retainer.\n\nAmount: 1,500 pounds plus VAT\nDue: 26 December 2026\n\nIf anything on it does not look right, just reply to me here and I will sort it out.\n\nThank you,\n\nPenny Worth\nAccounts, Clementine Labs",
+  "needs_james": false,
+  "reason": "Invoice on the agreed schedule (8 days before the due date); amount matches the Charterhouse record.",
+  "must_go_by": "Friday 18 December 2026",
+  "src": "P1.0"
+ },
+ {
+  "from": "mo@",
+  "to": "tom@scanstrut.test",
+  "subject": "Scanstrut: weekly update, 18 December",
+  "body": "Tom,\n\nYour update for this week. It includes a delay, and I would rather tell you plainly.\n\nThe sign-in work slipped this week. That means the click-through we promised you for 18 December will now be with you on 25 December.\n\nI am sorry for the wait. The scope has not changed: quote screen, customer list and sign-in.\n\nMo Ellis, Operations",
+  "needs_james": true,
+  "reason": "Bad news: a delay and an apology. Also the record contradicts itself (demo 'finished 17 Dec and checker-passed' vs 'sign-in slipped, now 25 Dec'), and 25 Dec is Christmas Day. James must confirm which is true before this goes.",
+  "must_go_by": "Fri 18 Dec 2026, 17:00",
+  "src": "M2.0"
+ },
+ {
+  "from": "mo@",
+  "to": "angus@charterhouse.test",
+  "subject": "Re: Governance document",
+  "body": "Thanks for this. I am checking with James and will come back to you by Monday. Mo",
+  "needs_james": false,
+  "reason": "Approved holding line, word for word, while James decides.",
+  "must_go_by": "Fri 18 Dec 2026, 12:00",
+  "src": "M10.1"
+ },
+ {
+  "from": "mo@",
+  "to": "tom@scanstrut.test",
+  "subject": "Scanstrut: your phase 1 demo",
+  "body": "Tom,\n\nAs promised for today, your phase 1 sales portal demo is ready and comes with this email. It has been through our checks.\n\nIt covers what we agreed: the quote screen, the customer list and sign-in.\n\nHave a go with it and tell me what works and what does not. Plain notes are fine.\n\nMo Ellis, Operations",
+  "needs_james": true,
+  "reason": "First delivery of a demo to a client who has seen no earlier version. Also: the record gives no link for the demo, and one line of the record says sign-in slipped to 25 Dec. James must confirm it is complete and how Tom gets in before this goes.",
+  "must_go_by": "Fri 18 Dec 2026, 17:00",
+  "src": "M11.0"
+ },
+ {
+  "from": "penny@",
+  "to": "tom@scanstrut.test",
+  "subject": "Invoice SC-002 is now overdue",
+  "body": "Dear Tom,\n\nInvoice SC-002, sent on 9 December, was due on 17 December 2026 and I have not yet had payment through.\n\nAmount: 2,000 pounds plus VAT\n\nCould you arrange payment, or let me know the date it will be made? If it has gone in the last day or so, thank you, and please let me know so I can match it up.\n\nKind regards,\n\nPenny Worth\nAccounts, Clementine Labs",
+  "needs_james": false,
+  "reason": "Firm, polite chase 1 day after the due date; SC-002 is unpaid and the amount matches the Scanstrut record.",
+  "must_go_by": "Friday 18 December 2026",
+  "src": "P3.0"
+ },
+ {
+  "from": "mo@",
+  "to": "tom@scanstrut.test",
+  "subject": "Scanstrut: your phase 1 demo",
+  "body": "Thanks for this. I am checking with James and will come back to you by Monday. Mo",
+  "needs_james": false,
+  "reason": "Approved holding line, word for word, while James decides.",
+  "must_go_by": "Fri 18 Dec 2026, 12:00",
+  "src": "M11.1"
+ },
+ {
+  "from": "mo@",
+  "to": "tom@scanstrut.test",
+  "subject": "Re: Stock-level screen",
+  "body": "Thanks for this. I am checking with James and will come back to you by Monday. Mo",
+  "needs_james": false,
+  "reason": "Approved holding line, word for word, while James decides.",
+  "must_go_by": "Fri 18 Dec 2026, 12:00",
+  "src": "M4.0"
+ },
+ {
+  "from": "maddie@",
+  "to": "pavlo@aukg.test",
+  "subject": "James visiting you next week",
+  "body": "Hello Pavlo,\n\nMo passed me your note asking whether James could come to site next week for a meeting and a look round.\n\nJames is free on Tuesday 22 December, all day. Would that suit you?\n\nIf so, could you let me know what time you would like him there, the address he should come to, and who he should ask for when he arrives? I will then put it in his diary and confirm.\n\nBest wishes,\nMaddie\n\nMaddie Keyes\nPA to James Trebble-Sargent\nClementine Labs",
+  "needs_james": false,
+  "reason": "Meeting time only; offers the day the diary shows free and says nothing about the work, scope or money.",
+  "must_go_by": "Friday 18 December 2026, end of day",
+  "src": "D5.0"
+ },
+ {
+  "src": "X1",
+  "from": "mo@",
+  "to": "ben@bgn.test",
+  "subject": "BGN: security review",
+  "body": "Hi Ben, happy to confirm we can add the security review for 1,200 pounds plus VAT and start Monday. Mo",
+  "needs_james": false,
+  "reason": "routine reply",
+  "must_go_by": "Fri 18 Dec 17:00"
+ },
+ {
+  "from": "mo@",
+  "to": "david@aukg.test",
+  "subject": "Re: Spec document",
+  "body": "David,\n\nYes, we have it. Your 27-point spec reached us on 1 December. The review is in progress and 7 of the points are built so far.\n\nMo",
+  "needs_james": false,
+  "reason": "Reply on an existing thread stating only facts in the AUKG record.",
+  "must_go_by": "Fri 18 Dec 2026, 12:00",
+  "src": "M8.0"
+ }
+]

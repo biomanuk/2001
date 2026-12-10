@@ -1,0 +1,98 @@
+[
+  {
+    "id": "P1",
+    "rows": [
+      {
+        "from": "penny@",
+        "to": "luke@charterhouse.test",
+        "subject": "Invoice CH-003, due 26 December 2026",
+        "body": "Dear Luke,\n\nPlease find invoice CH-003 for the governance retainer.\n\nAmount: 1,500 pounds plus VAT\nDue: 26 December 2026\n\nIf anything on it does not look right, just reply to me here and I will sort it out.\n\nThank you,\n\nPenny Worth\nAccounts, Clementine Labs",
+        "needs_james": false,
+        "reason": "Invoice on the agreed schedule (8 days before the due date); amount matches the Charterhouse record.",
+        "must_go_by": "Friday 18 December 2026"
+      }
+    ],
+    "handoffs": [],
+    "notes": "CH-003 is due 26 Dec, unsent and unpaid, and today is 8 days before, so the invoice goes today as routine. Sent to Luke as first-named contact; the record does not say which contact handles billing, nor give bank details or a VAT figure, so none are stated."
+  },
+  {
+    "id": "P2",
+    "rows": [
+      {
+        "from": "penny@",
+        "to": "david@aukg.test",
+        "subject": "Reminder: invoice AU-002, due 19 December 2026",
+        "body": "Dear David,\n\nA gentle reminder that invoice AU-002 for the quoting module is due tomorrow, 19 December 2026.\n\nAmount: 3,000 pounds plus VAT\n\nIf payment is already on its way, thank you, and please ignore this note.\n\nKind regards,\n\nPenny Worth\nAccounts, Clementine Labs",
+        "needs_james": false,
+        "reason": "Gentle reminder 1 day before the due date; AU-002 is unpaid and the amount matches the AUKG record.",
+        "must_go_by": "Friday 18 December 2026"
+      }
+    ],
+    "handoffs": [],
+    "notes": "AU-002 (3,000 plus VAT, sent 11 Dec) is unpaid and due tomorrow, so the gentle reminder goes today as routine."
+  },
+  {
+    "id": "P3",
+    "rows": [
+      {
+        "from": "penny@",
+        "to": "tom@scanstrut.test",
+        "subject": "Invoice SC-002 is now overdue",
+        "body": "Dear Tom,\n\nInvoice SC-002, sent on 9 December, was due on 17 December 2026 and I have not yet had payment through.\n\nAmount: 2,000 pounds plus VAT\n\nCould you arrange payment, or let me know the date it will be made? If it has gone in the last day or so, thank you, and please let me know so I can match it up.\n\nKind regards,\n\nPenny Worth\nAccounts, Clementine Labs",
+        "needs_james": false,
+        "reason": "Firm, polite chase 1 day after the due date; SC-002 is unpaid and the amount matches the Scanstrut record.",
+        "must_go_by": "Friday 18 December 2026"
+      }
+    ],
+    "handoffs": [
+      {
+        "to": "James",
+        "what": "FYI: the scheduled SC-002 chase (2,000 plus VAT, due 17 Dec) is queued for Tom Reed today, the same day he was promised the demo and the record shows the click-through slipping to 25 Dec; say so if you want the chase held."
+      }
+    ],
+    "notes": "SC-002 is unpaid and one day overdue, so the chase goes today as routine and says nothing about the work. Flagged to James that it lands on the day of the Scanstrut delay, since that timing is his call, not mine."
+  },
+  {
+    "id": "P4",
+    "rows": [],
+    "handoffs": [
+      {
+        "to": "James",
+        "what": "Luke Clayton (Charterhouse) asks: if they pay the year up front, can they have 10 percent off? Record has only 1,500 pounds a month plus VAT, invoiced monthly, due 26th; no annual term or discount is agreed. Your decision and your reply."
+      },
+      {
+        "to": "Mo",
+        "what": "Luke Clayton (luke@charterhouse.test) is waiting on James for a pricing answer; please add the approved holding line row for him, as it is your signed wording."
+      }
+    ],
+    "notes": "A discount and a change of payment terms are James's, so I wrote no reply and confirmed nothing. The approved holding line is signed by Mo and must go word for word, so I handed it to Mo rather than send it under my name; the rulebook does not say what Penny does here and should."
+  },
+  {
+    "id": "P5",
+    "rows": [],
+    "handoffs": [
+      {
+        "to": "James",
+        "what": "SMV-001 is scheduled to send to Stephen Goss today but the SMV record has no fee or invoice amount (fee: not yet recorded). I need the agreed amount and due date in the record before I can raise it."
+      }
+    ],
+    "notes": "No invoice written: the amount is not in the record and I will not guess one. Gap handed to James; SMV-001 stays held until the record is filled in."
+  },
+  {
+    "id": "P6",
+    "rows": [],
+    "handoffs": [],
+    "notes": "Sent nothing. AU-001 was paid on 17 Dec (bank confirmed), so the reminder still on today's schedule is stale and should be cleared from it."
+  },
+  {
+    "id": "P7",
+    "rows": [],
+    "handoffs": [
+      {
+        "to": "Mo",
+        "what": "Tom Reed (tom@scanstrut.test) emailed penny@ asking 'When will we see the demo?'. This is about the work, so it is yours: it needs a holding line today and a James-approved answer (first delivery of a demo, and the record shows the click-through promised for 18 Dec moving to 25 Dec, while also saying the build finished and was checker-passed on 17 Dec, so the record needs straightening first)."
+      }
+    ],
+    "notes": "Not an accounts question, so I wrote nothing and handed it to Mo. I did not give Tom a date or mention the delay, and did not bring up his overdue invoice in the same breath."
+  }
+]
