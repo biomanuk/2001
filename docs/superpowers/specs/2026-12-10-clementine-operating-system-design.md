@@ -45,6 +45,16 @@ Even if everything technically works, the system has failed if:
 - Usage limits have stopped the fleet three times. The design must wake bots on events, not by frequent polling.
 - James reads slowly (ADHD and dyslexia). Everything shown to him is short, answer first, and he can use voice.
 
+## The five rules
+
+Every later suggestion is tested against these before the design changes.
+
+1. **No single queue.** Nothing waits on one person or one bot, except James's four sign-offs.
+2. **Authors never check their own work.**
+3. **Facts live in the record,** not in a bot's memory or a chat.
+4. **One front door.** James speaks to Maddie and looks in one place.
+5. **Three names.** Customers see Mo, Maddie and Penny, and nobody else.
+
 ## Approaches considered
 
 James asked for the build approach to be Claude's call.
@@ -91,15 +101,19 @@ Customers deal with three named people. Each signs with their own name from thei
 |---|---|---|
 | Operations | Mo Ellis | Every tester and live customer: weekly notes, milestone messages, replies, acknowledging new enquiries |
 | PA | Maddie Keyes | James: diary, his sign-off queue, the morning note, the voice call |
-| Accounts | Penny | Invoices, reminders, chasing, and knowing what has been paid |
+| Accounts | Penny Worth | Invoices, reminders, chasing, and knowing what has been paid |
 
 ### 4. The back room
 
 Customers never see these.
 
-- **Builders** make the work.
-- **A researcher** writes the brief on a new lead.
+- **COS, the conductor,** keeps the overview: who has what, what is stuck, what was due and did not go. COS does not approve messages and does not write to customers. Making COS the authoriser was considered and rejected: it would recreate the single queue (rule 1).
+- **A worker per live customer** sits behind Mo and works from that customer's record. Customers only see Mo.
+- **Workers on call:** a researcher, a build desk and image generation. They load the skills a job needs.
 - **A checker** reads every outgoing message before it goes. The author of a message never checks it.
+- **Ling** checks every build and never builds.
+- **Experts** stay as a standing knowledge base that every bot can read.
+- **Shared guidance** (brand guide, how we sound, send rules, stage rules) is loaded by every bot. It is not a bot.
 
 ### 5. What sends without James
 
@@ -159,16 +173,24 @@ Things stall today because they sit in a chat feed and scroll out of sight. Thre
 - Each card has the question in one line, who is waiting and for how long, and what happens if he does not answer.
 - He can answer with one word, in any chat or by voice. An answer given anywhere counts.
 
-**A card gets louder as it ages.**
+**Brain dumps.** James talks or types to Maddie in any order and leaves. Maddie splits what he said into separate numbered items before any work starts, tells him the count, and gives each item a project, an owner and a due date in a list outside the chat. Each owner confirms it has the item. The next morning note gives the tally: done, in progress, needs him.
 
-| Age | What happens |
+**A card gets louder as its deadline approaches.** Every card carries a "must go by" time. The ladder runs backwards from it, so an urgent card escalates in hours and a slow one in days.
+
+| Point | What happens |
 |---|---|
-| Day 0 | In the morning note |
-| Day 2 | Top of the note, marked overdue |
-| Day 3 | A ping to his phone |
-| Day 5 | Maddie phones him |
+| Raised | In the next morning note, or pinged at once if it is due the same day |
+| Half the time gone | Top of the note, marked overdue |
+| Three quarters gone | A ping to his phone |
+| Deadline day | Maddie phones him, reads it aloud, and sends on his spoken yes |
 
-**(my call on the days; James has not confirmed the phone call)**
+A card with no natural deadline is given 5 working days. **(my call on the points; James has not confirmed the phone call)**
+
+**The daily sign-off call.** Once each working day Maddie rings James for up to ten minutes and reads out the cards that need his sign-off. He says yes, no or change it. A yes sends that message during the call. **(my call)**
+
+**Protecting the customer while a sign-off waits.** When a sign-off card blocks a reply to a customer, Mo sends a holding line the same day, using wording James approved once. The customer is never left in silence because James is busy.
+
+**Shrinking the sign-off pile.** Anything James approves once becomes routine afterwards: a price list makes quotes within it routine, and approved wording makes a standard delay notice routine.
 
 **Defaults.** A card that can safely go ahead states its default and deadline, and the default happens at the deadline. The standard deadline is 2 working days. **(my call)**
 
@@ -243,7 +265,8 @@ The first build is for Clementine only. It is kept reusable by one rule: nothing
 
 ## Open questions for James
 
-1. **The ladder.** Are the days right, and is a phone call on day 5 acceptable?
+1. **The ladder and the daily call.** Are a daily ten-minute sign-off call and a phone call on deadline day acceptable?
+5. **Sign-offs while away.** The four sign-off items wait for James. Over two weeks away a critical email would stall. Either he takes the daily call while away, or he sets limits in advance within which Mo and Penny may act.
 2. **Quality checks.** Is the split in section 9 right?
 3. **The 2 December stop.** Why was all outbound mail stopped, and what would need to be true for you to lift it?
 4. **Voice rules.** The checker needs the brand book's "how we sound" section and `JAMES-EMAIL-RULES.md`.
