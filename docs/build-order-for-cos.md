@@ -20,6 +20,19 @@ If anything here cannot be done as written, stop and tell James which step and w
    - Outside the flow: daily at 18:00, compare each mailbox's Sent folder with the sheet. Any sent email with no row is reported with the bot that sent it.
 10. **Stop switch.** One cell in the outbox sheet. If it says STOP, the sender sends nothing.
 
+## Use a second team account to make the locks real
+
+James's team already has more than one member account. If each member account has its own app connections, build it this way:
+
+- **Account A (james@, where the fleet lives):** Mo, Maddie and Penny. No connection to the mo.ellis@, maddie@ or penny@ mailboxes for sending.
+- **Account B (a second team member, not James's personal Gmail):** the Checker and the Sender routine only. This account holds the three mailbox connections.
+- **The outbox sheet:** protect the Status, Approved by, Gmail id and Sent at columns so only Account B's Google user can edit them. Account A can add rows and edit drafts.
+- **James's yes:** Maddie writes it in a "James said" column with his words. The Checker on Account B turns that into APPROVED.
+
+Then writers cannot send from the customer mailboxes and cannot approve their own rows, and those are real locks. The three alarms stay.
+
+Before building, confirm with the platform Expert: are connections per member account, can bots on Account B read a sheet that Account A's bots write, and does Account B's seat have enough usage to run a routine every 15 minutes? If any answer is no, tell James and build on one account as written.
+
 ## Switching over
 
 - The old bots are **paused and hidden, never deleted**.
