@@ -27,6 +27,7 @@ The aim is a business where customers are looked after and paid work moves along
 - Home and personal admin.
 - Cold outreach.
 - Which bots to retire. That follows once this design is agreed.
+- The bank connection (Stripe and Revolut) and the Penny dashboard. These are a separate piece of work. This design only fixes what Penny must do and what she must know.
 
 ## What would make it a failure
 
@@ -40,7 +41,7 @@ Even if everything technically works, the system has failed if:
 ## Constraints
 
 - Grok Bot is the platform that runs the bots and their triggers.
-- Mo Ellis currently runs on a different platform. See open question 1.
+- Mo Ellis moves onto Grok Bot so all three desks share one platform (James, 10 December).
 - Usage limits have stopped the fleet three times. The design must wake bots on events, not by frequent polling.
 - James reads slowly (ADHD and dyslexia). Everything shown to him is short, answer first, and he can use voice.
 
@@ -130,31 +131,52 @@ For each invoice on a live customer's schedule:
 1. Penny sends it 8 days before it is due.
 2. Penny sends a gentle reminder 1 day before it is due.
 3. Penny sends a firm, polite chase 1 day after it is due.
-4. A feed from the bank or accounts tells Penny when it is paid. Steps 2 and 3 are cancelled the moment it is.
+4. Penny must know when it is paid, and steps 2 and 3 are cancelled the moment it is. How she finds out (a feed from Stripe or Revolut) is designed separately. Until that exists she checks the bank once each working day. **(my call on the interim)**
 5. If it is still unpaid 7 days after the chase, it goes to James as a decision. **(my call)**
 
 Penny raises each invoice in the Ledger accounts app she already runs, then sends it. She never sends an invoice whose amount does not match the record.
 
 ### 8. A new lead
 
-1. The enquiry arrives and creates a record at stage Lead.
+1. The enquiry arrives by James's own email, an introduction, the website or the phone. Maddie spots it and creates a record at stage Lead.
 2. Mo sends the approved acknowledgement within one working hour. **(my call on the time)**
 3. The researcher writes a one-page brief on the person and company.
 4. Maddie puts the brief in James's morning note. James calls or replies himself.
 
-### 9. Decisions and defaults
+### 9. Getting things in front of James
 
-Anything that needs James goes into one queue, held by Maddie. Each item states:
+Things stall today because they sit in a chat feed and scroll out of sight. Three rules design that out.
 
-- the question, in one line;
-- what will happen if he does not answer;
-- when that will happen.
+**Fewer things need him.**
 
-The default goes ahead at the deadline. The standard deadline is 2 working days. **(my call)**
+- Price, terms and invoice dates are agreed once at kick-off and stored in the record. Later invoices and updates carry out that decision; they do not ask again.
+- Standard wording (acknowledgement, reminder, chase) is approved once.
 
-The four sign-off items in section 5 never take a default. They wait, and Maddie reminds him.
+**What does need him becomes a card, not a chat message.**
 
-A quality check on finished work is a decision with a default: if the checker has passed it and James has not looked by the deadline, it goes to the customer. **(my call; James may prefer these to wait)**
+- Maddie holds one list of cards. A card stays until James answers it.
+- The list is sorted by what the delay costs: money first, then a customer waiting, then internal work. James is shown the top three.
+- Each card has the question in one line, who is waiting and for how long, and what happens if he does not answer.
+- He can answer with one word, in any chat or by voice. An answer given anywhere counts.
+
+**A card gets louder as it ages.**
+
+| Age | What happens |
+|---|---|
+| Day 0 | In the morning note |
+| Day 2 | Top of the note, marked overdue |
+| Day 3 | A ping to his phone |
+| Day 5 | Maddie phones him |
+
+**(my call on the days; James has not confirmed the phone call)**
+
+**Defaults.** A card that can safely go ahead states its default and deadline, and the default happens at the deadline. The standard deadline is 2 working days. **(my call)**
+
+The four sign-off items in section 5 never take a default. They wait and climb the ladder.
+
+**Quality checks.** Small updates go to the customer once the checker has passed them. Demos and first deliveries wait for James and climb the ladder. **(my call; James said this is the tricky one)**
+
+**The watchdog.** The daily due-versus-sent check (section 11) turns anything that silently failed to happen into a card. Nothing has to be raised by a bot for James to hear about it.
 
 ### 10. The checker
 
@@ -221,24 +243,22 @@ The first build is for Clementine only. It is kept reusable by one rule: nothing
 
 ## Open questions for James
 
-1. **Mo's platform.** Mo runs outside Grok Bot today. Either Mo moves onto Grok Bot, or the record becomes the bridge between the two platforms. Which?
-2. **The paid signal.** Which bank or accounts system should tell Penny an invoice has been paid?
-3. **Quality checks.** Should finished work go to the customer by default if you have not looked, or always wait for you?
-4. **Where enquiries arrive.** Website form, your own inbox, phone, LinkedIn? The acknowledgement can only fire from a known entry point.
-5. **The 2 December stop.** Why was all outbound mail stopped, and what would need to be true for you to lift it?
-6. **Voice rules.** The checker needs the brand book's "how we sound" section and `JAMES-EMAIL-RULES.md`.
+1. **The ladder.** Are the days right, and is a phone call on day 5 acceptable?
+2. **Quality checks.** Is the split in section 9 right?
+3. **The 2 December stop.** Why was all outbound mail stopped, and what would need to be true for you to lift it?
+4. **Voice rules.** The checker needs the brand book's "how we sound" section and `JAMES-EMAIL-RULES.md`.
 
 ## How this sits against today
 
 | Clean design | Today |
 |---|---|
 | One record per relationship | Orchard exists and has stages, owners and documents. It has no dates, invoice schedule or sent log |
-| Mo owns all customer contact | Mo is copied on every email but sends none. Maddie is the only sender |
+| Mo owns all customer contact, on Grok Bot | Mo runs on another platform, is copied on every email and sends none. Maddie is the only sender |
 | Routine messages send without James | Every non-ITS email needs James's personal GO. A total stop on outbound mail has been in place since 2 December |
 | Penny sends invoices on a schedule | Penny is forbidden to send and has no schedule |
 | Weekly note to every customer | No bot owns a regular update |
 | A checker reads every message | Maddie checks her own drafts. A brand checker exists for designed work |
 | Events wake bots | Timed routines and 5-minute polling |
-| Decisions take a default | Items wait on James with no deadline |
+| Cards that get louder, with defaults | Items wait in chat feeds with no deadline and scroll out of sight |
 | A handful of bots | 70 bots |
 | ITS | Already runs this way: James is out of the loop and the bots send their own mail |
