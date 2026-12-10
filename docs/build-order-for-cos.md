@@ -34,7 +34,11 @@ If anything sticks, James gets an alarm within the hour.
 5. **Mo's mailbox.** Connect mo.ellis@ so email can be sent from it.
 6. **Sender routine.** Runs every 15 minutes, 08:00 to 18:00 UK, Monday to Friday. For each APPROVED row: confirm the recipient is a contact on that client's record, send from the row's mailbox, write the Gmail id and time, set SENT. If the recipient does not match, or the send is blocked, set BLOCKED and tell James. One narrow send rule per mailbox and client.
 7. **Reply routine.** A Gmail trigger on each of the three mailboxes. A customer reply goes to the desk that owns the mailbox, which adds a row or hands it over the same working day.
-8. **Sign-off notice.** At 09:00, 13:00 and 16:30 Maddie notifies James of the number of rows WAITING FOR JAMES and the soonest must-go-by. James opens a voice call with her. She reads each row back before changing it.
+8. **James's update, three times a day.** At 09:00, 13:00 and 16:30 Maddie sends James one update in the same layout Julie uses for Rob at ITS: a two-line summary, then "At a glance" counts, then the items.
+   - **Urgent, needs you today:** rows WAITING FOR JAMES with a must-go-by today, and anything BLOCKED. Each says what it is, who is waiting, and when it must go.
+   - **Waiting:** other rows waiting for James, and gaps in client records.
+   - **Info:** what was sent since the last update. Nothing for him to do.
+   It also goes as a notification with the urgent count. James opens a voice call with Maddie to sign off. She reads each row back before changing it. Copy Julie's template; do not change Julie or the ITS lane.
 9. **Three alarms**, each a message to James:
    - Late: a row is within 2 working hours of its must-go-by and not SENT.
    - Stuck: a row has been APPROVED for over 1 hour with no Gmail id, or is BLOCKED.
