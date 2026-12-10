@@ -8,11 +8,23 @@
 
 1. Every outgoing email is one row in one Google Sheet, from the moment someone decides it should exist.
 2. Bots write and check the email. James approves the few that need him.
-3. A script in the sheet does the sending. No bot presses send.
+3. Grok Bot's event triggers do the sending and the chasing. Nothing depends on a bot remembering.
+4. Maddie phones James for the ones that need his yes.
 
 ## Why
 
-Emails get lost today because they live inside a chat. The chat moves on and the email is forgotten. A row in a sheet does not scroll away, and a script does not forget.
+Emails get lost today because they live inside a chat. The chat moves on and the email is forgotten. A row in a sheet does not scroll away, and a trigger fires whether or not anyone remembers.
+
+## The Grok Bot features this uses
+
+| Feature | Its job here |
+|---|---|
+| Gmail trigger | A customer email arriving wakes Mo for that client, so replies start without anyone sweeping inboxes |
+| Webhook or bot-to-bot trigger | A row becoming APPROVED fires the send routine at once |
+| Time trigger | The safety sweep, the weekly updates, the invoice dates and the daily alarm check |
+| Calling, from James's linked number | Maddie rings James for the daily sign-off call and on any deadline day |
+| Lock Screen widget | Shows how many rows are waiting on James |
+| Usage breakdown | Shows what each trigger costs, so polling can be replaced by events |
 
 ## The flow
 
@@ -59,8 +71,8 @@ Emails get lost today because they live inside a chat. The chat moves on and the
    |     APPROVED      |
    +-------------------+
           |
-          |  THE SHEET'S SCRIPT (plain code, no bot)
-          |  runs every 5 minutes, sends from the right mailbox
+          |  THE SEND ROUTINE (fired by a trigger, not by a chat)
+          |  fixed instruction: send this row exactly as written
           v
    +-------------------+
    |       SENT        |  Gmail id and time written into the row
@@ -75,8 +87,17 @@ Emails get lost today because they live inside a chat. The chat moves on and the
 | Check it | The checker, never the author | Bot |
 | Bring sign-off emails to James | Maddie | Bot |
 | Approve | James, by saying or typing "yes to" and the row number | Person |
-| Send, and record the Gmail id | The sheet's script | Code |
-| Raise the alarms below | The sheet's script | Code |
+| Send, and record the Gmail id | The send routine, fired by a trigger the moment a row is approved | Trigger |
+| Raise the alarms below | An alarm routine on a time trigger, owned by COS | Trigger |
+
+A routine fired by a trigger starts fresh each time with one fixed instruction and one row. It has no conversation, so there is no feed for the email to get lost in.
+
+## The phone
+
+- **Daily sign-off call.** Once each working day Maddie rings James. She reads out each row that is WAITING FOR JAMES: who it is to, the subject and the full text. He says yes, no or change it. A yes marks the row APPROVED and it sends during the call.
+- **Deadline-day call.** If a row's must-go-by time is today and James has not answered, Maddie rings without waiting for the daily call.
+- **Brain dump by phone.** James can talk through everything on his mind. Maddie splits it into numbered items afterwards and tells him the count.
+- If he does not pick up, the row stays waiting, Mo sends the customer an approved holding line, and Maddie tries again.
 
 ## What needs James and what does not
 
@@ -86,13 +107,13 @@ Emails get lost today because they live inside a chat. The chat moves on and the
 
 ## The three alarms
 
-These are run by the script, not by a bot.
+These are run by a routine on a time trigger, separate from the routine that sends.
 
 | Alarm | Fires when | Catches |
 |---|---|---|
 | Late | A row is past its must-go-by time with no Gmail id | An email that stalled at any step |
 | Missing | An email that was expected has no row at all | An email nobody wrote. Needs a second tab listing what is expected: each live customer's weekly update and each invoice date |
-| Script stopped | The script has not completed a run in the last hour | The sender itself failing |
+| Sender stopped | A row has sat at APPROVED for more than 15 minutes | The send routine itself failing |
 
 Each alarm reaches James through Maddie.
 
@@ -114,15 +135,20 @@ One row per email. Rows are never deleted.
 | Status | DRAFTED, FIX, WAITING FOR JAMES, APPROVED, SENT or CLOSED |
 | Checked by | Which bot passed it, and when |
 | Approved by | James, and when and where he said it |
-| Gmail id | Written by the script after sending |
-| Sent at | Written by the script |
+| Gmail id | Written by the send routine after sending |
+| Sent at | Written by the send routine |
 
 ## Rules that keep it safe
 
 - A row counts as sent only when it has a Gmail id.
-- Only the checker can move a row from DRAFTED. Only Maddie, on James's word, can move a row out of WAITING FOR JAMES. Only the script can mark a row SENT.
+- Only the checker can move a row from DRAFTED. Only Maddie, on James's word, can move a row out of WAITING FOR JAMES. Only the send routine can mark a row SENT.
 - If the text of a row changes after it was checked, it goes back to DRAFTED.
-- The script sends exactly what is in the row. It changes nothing.
+- The send routine sends exactly what is in the row. It changes nothing.
+- Before any customer email goes through this, 20 test emails are sent to James's own address and every one is checked.
+
+## Fallback if the test shows misses
+
+If the send routine ever fails to send an approved row in testing, the sending step can move to a small script inside the Google Sheet itself. That is plain code on a timer with no bot involved. It is held in reserve, not part of the first build.
 - One switch at the top of the sheet stops all sending.
 
 ## What this replaces
@@ -145,7 +171,10 @@ Answer each with yes, no or unknown, and say what you checked.
 4. Can something wake a bot when a row changes, or must the bot that changed the row send a nudge?
 5. Does RULES-LEDGER or any profile forbid this as written? List each rule James would have to change, including the 2 December pause and "never send without a GO".
 6. Where do attachments live today, and can a row point to them?
-7. Can Maddie phone James and hold a two-way spoken conversation, so he can approve rows on a call?
+7. Can Maddie phone James and hold a two-way spoken conversation, so he can approve rows on a call? Can she do it on a schedule and on a trigger?
+11. Which triggers exist today for our account: Gmail (per mailbox?), webhook, time? Can a change to a Google Sheet row fire one, or must the bot that changed the row fire it?
+12. Does Grok Bot ask for approval each time a routine sends an email from Gmail? If so, can that be switched off for this routine only?
+13. Can the Lock Screen widget show a number taken from the sheet?
 8. What would it cost in usage for the checker to wake once for every email?
 9. Is there anything in how email works today that this flow would break?
 10. Is there a simpler way to get the same result that stays inside Grok Bot?
