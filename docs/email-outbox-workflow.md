@@ -138,6 +138,21 @@ One row per email. Rows are never deleted.
 | Gmail id | Written by the send routine after sending |
 | Sent at | Written by the send routine |
 
+## Locks, not words
+
+Today every limit is a sentence in a profile, such as "never send". A sentence can be ignored. In this design a bot that must not do something does not hold the tool for it.
+
+| Who | Can read | Can change in the sheet | Holds the Gmail send tool |
+|---|---|---|---|
+| Mo, Penny, Maddie (as authors) | Their own mailbox, the sheet | Add rows; edit rows that are DRAFTED or FIX | No |
+| Checker | The sheet, the client record | Move a row from DRAFTED to FIX, APPROVED or WAITING FOR JAMES | No |
+| Maddie (for James) | The sheet | Move a row out of WAITING FOR JAMES, on his word only | No |
+| Send routine | Rows that are APPROVED | Mark SENT, write the Gmail id | **Yes, and nothing else** |
+| COS | The sheet | Nothing | No |
+| James | Everything | The stop switch | n/a |
+
+If Grok Bot cannot give each bot its own set of tools, the lock moves outside it: Gmail sending is disconnected from Grok Bot altogether and the script in the sheet becomes the only thing able to send. In that case the script is not a fallback, it is the design.
+
 ## Rules that keep it safe
 
 - A row counts as sent only when it has a Gmail id.
@@ -175,6 +190,8 @@ Answer each with yes, no or unknown, and say what you checked.
 11. Which triggers exist today for our account: Gmail (per mailbox?), webhook, time? Can a change to a Google Sheet row fire one, or must the bot that changed the row fire it?
 12. Does Grok Bot ask for approval each time a routine sends an email from Gmail? If so, can that be switched off for this routine only?
 13. Can the Lock Screen widget show a number taken from the sheet?
+14. **Can each bot be given its own set of tools and connectors**, so a bot that must never send has no Gmail send tool at all? Or is every connector shared by every bot on the account?
+15. Do the bots act on Google Sheets as one shared Google account or as separate ones? This decides whether the sheet can lock columns per bot.
 8. What would it cost in usage for the checker to wake once for every email?
 9. Is there anything in how email works today that this flow would break?
 10. Is there a simpler way to get the same result that stays inside Grok Bot?

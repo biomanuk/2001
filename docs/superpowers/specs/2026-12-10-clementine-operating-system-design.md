@@ -54,6 +54,7 @@ Every later suggestion is tested against these before the design changes.
 3. **Facts live in the record,** not in a bot's memory or a chat.
 4. **One front door.** James speaks to Maddie and looks in one place.
 5. **Three names.** Customers see Mo, Maddie and Penny, and nobody else.
+6. **Locks, not words.** A bot that must not do something does not hold the tool for it. A sentence in a profile is not a control.
 
 ## Approaches considered
 
