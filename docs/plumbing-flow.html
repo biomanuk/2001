@@ -63,12 +63,22 @@ ol.fix b{font-weight:600}
 .who{font-size:13px;font-weight:600;color:var(--green);margin-left:6px;white-space:nowrap}
 .who.j{color:var(--blue)}
 small{color:var(--mut);font-size:13px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:22px}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}}
+h3{font:600 18px/1.2 "Space Grotesk",Inter,sans-serif;margin:0 0 8px}
+ul.tight{padding-left:20px;margin:0}ul.tight li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:99px;white-space:nowrap}
+.p-ok{background:var(--gt);color:var(--green)}.p-wait{background:var(--at);color:var(--amb)}.p-bad{background:var(--rt);color:var(--red)}
+
 </style>
 </head>
 <body>
 <header class="band hero"><div class="wrap">
-<h1>The new email system is built but switched off, and your yes doesn't reach it</h1>
-<p class="lede">How client and invoice emails used to move, how they move today (11 Dec), and where we're taking them. Red marks where it's shut, amber where it's waiting, green where it's running.</p>
+<h1>The new operating set-up is built but switched off, and your yes doesn't reach it</h1>
+<p class="lede">How the work used to flow, how it flows today (11 Dec) and where we're taking it: email, who controls what, the money cycle and Penny's one brain. Red marks where it's shut, amber where it's waiting, green where it's running.</p>
 <div class="stats">
 <div><b>21</b><span>items waiting on you this morning</span></div>
 <div><b>0</b><span>emails sent by the new system</span></div>
@@ -76,7 +86,7 @@ small{color:var(--mut);font-size:13px}
 <div><b>4</b><span>steps to switch it on</span></div>
 </div>
 </div></header>
-<nav class="scroll"><a href="#before">1. Before</a><a href="#now">2. Now</a><a href="#target">3. Target</a><a href="#gap">Closing the gap</a></nav>
+<nav class="scroll"><a href="#before">1. Before</a><a href="#now">2. Now</a><a href="#target">3. Target</a><a href="#control">Who controls what</a><a href="#money">Money cycle</a><a href="#penny">One Penny</a><a href="#status">Every piece</a><a href="#gap">Closing the gap</a></nav>
 
 <section class="band" id="before"><div class="wrap">
 <span class="tag t-red">Up to 9 Dec</span>
@@ -104,6 +114,41 @@ small{color:var(--mut);font-size:13px}
 <span><i style="background:var(--bt);border-color:var(--blue)"></i>You</span>
 <span><i style="background:var(--pt);border-color:var(--pur)"></i>Bot or Ledger</span>
 </div>
+</div></section>
+
+<section class="band" id="control"><div class="wrap">
+<span class="tag t-grn">Who controls what</span>
+<h2>Control: you decide, COS runs it, the Checker guards, only the Sender sends</h2>
+<figure><div class="pane"><svg id="f4" role="img" aria-label="Control map: James gives asks to COS, yes or no to Maddie Keyes, and build jobs to Claude. COS routes work to Mo, Penny Worth and the other bots. Everything passes the Checker, and only the Sender sends."></svg></div>
+<figcaption>Every bot has one job. Writers write rows and never send. The Checker checks and never writes. The Sender is the only thing that sends. COS routes your asks and chases, but doesn't write or send. Claude builds the software and runs the stopgap until switch-over.</figcaption></figure>
+<div class="cols">
+<div><h3>Only you can say yes to</h3>
+<ul class="tight"><li>Prices and quotes</li><li>Scope and contracts</li><li>Bad news to a customer</li><li>First contact with someone new</li><li>First delivery or demo</li><li>A new meeting or site visit that takes your time</li><li>Any money moving, and any HMRC or Companies House filing</li></ul></div>
+<div><h3>Safety catches</h3>
+<ul class="tight"><li><b>STOP switch</b> (Control!B1): one cell halts every send</li><li><b>Alarms</b> flag anything late, stuck or sent outside the system. They caught Penny's 11:16 resend.</li><li><b>Client Records</b> sheet: 12 clients, the one source of facts. 35 gaps flagged; nobody invents a fact.</li><li><b>Rulebook</b>: voice, holding lines, never "Hi James" to a customer</li><li><b>20 send rules</b> in Grok Bot: written, not yet added</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="money"><div class="wrap">
+<span class="tag t-grn">Money</span>
+<h2>The money cycle: Penny chases every invoice on the same clock</h2>
+<figure><div class="pane"><svg id="f5" role="img" aria-label="Money cycle: invoice 8 days before due, reminder 1 day before, chase 1 day after, second chase at 7 days, a call for James at 14 days."></svg></div>
+<figcaption>Every morning at 08:30, Penny walks Ledger and writes the day's invoices and chases into the Outbox. Anything that falls on a weekend or bank holiday moves to the working day before. Before chasing, Penny checks whether the money has already landed: if she can't tell, it goes on your 09:00 list. An invoice is marked paid only with proof.</figcaption></figure>
+</div></section>
+
+<section class="band" id="penny"><div class="wrap">
+<span class="tag t-amb">Built, not switched on</span>
+<h2>One Penny: the same brain in the chat and in the dashboard</h2>
+<figure><div class="pane"><svg id="f6" role="img" aria-label="Penny Worth in Grok Bot and James's dashboard both read and write the same Ledger books on the Mac mini, fed by HMRC and bank feeds."></svg></div>
+<figcaption>There's no second Penny. The bot you chat to and the dashboard you look at both run on Ledger, your own accounting software on the Mac mini. The bot gets in with its own key and can only reach the money routes. The dashboard goes behind Cloudflare with your login and 2FA. Ledger's own auto-chase is switched off, so only Penny chases. Hard gates: nothing is filed with HMRC or Companies House and no money moves without your explicit yes.</figcaption></figure>
+</div></section>
+
+<section class="band" id="status"><div class="wrap">
+<h2>Every piece, and where it stands</h2>
+<table class="stack">
+<thead><tr><th>Piece</th><th>What it does</th><th>Status</th><th>Next</th></tr></thead>
+<tbody id="st"></tbody>
+</table>
 </div></section>
 
 <section class="band" id="gap"><div class="wrap">
@@ -208,6 +253,71 @@ draw('f3',1170,430,[
  {a:'c',b:'wt',l:'replies'},
  {a:'wt',b:'tr',p:[[1097,326],[1097,405],[92,405],[92,212]],k:'dash',l:'back round',lx:604,ly:398}
 ]);
+draw('f4',1170,500,[
+ {id:'you',x:c0,y:222,t:'You|decide the sign-off list',k:'you'},
+ {id:'cos',x:c1,y:30,t:'COS · your asks|routes, chases, never sends',k:'new'},
+ {id:'mk',x:c1,y:222,t:'Maddie Keyes · your yes|diary, approvals, updates',k:'new'},
+ {id:'cl',x:c1,y:414,t:'Claude · build jobs|software, stopgap sender',k:'you'},
+ {id:'fl',x:c2,y:30,t:'~70 other bots|fleet message points them',k:'ghost'},
+ {id:'mo',x:c2,y:126,t:'Mo Ellis|customer updates',k:'new'},
+ {id:'pw',x:c2,y:318,t:'Penny Worth|invoice, remind, chase',k:'new'},
+ {id:'led',x:c2,y:414,t:'Ledger|books + dashboard',k:'new'},
+ {id:'old',x:c3,y:30,t:'Old Maddie + old Penny|paused at switch-over',k:'ghost'},
+ {id:'ck',x:c3,y:222,t:'Checker|checks every row',k:'ok'},
+ {id:'sd',x:c4,y:222,t:'Sender|the only thing that sends',k:'ok'},
+ {id:'cu',x:c5,y:222,w:125,t:'Customers',k:'ok'}
+],[
+ {a:'you',b:'cos'},{a:'you',b:'mk'},{a:'you',b:'cl'},
+ {a:'cos',b:'fl'},{a:'cos',b:'mo',mx:404},{a:'cos',b:'pw',mx:404},
+ {a:'cl',b:'led',l:'built it'},{a:'led',b:'pw',l:'who owes what'},
+ {a:'mo',b:'ck',mx:609},{a:'pw',b:'ck',mx:609},{a:'mk',b:'ck',l:'your yes, logged'},
+ {a:'ck',b:'sd',k:'ok'},{a:'sd',b:'cu',k:'ok'}
+]);
+draw('f5',1170,120,[
+ {id:'a',x:c0,y:30,t:'8 days before due|invoice issued',k:'ok'},
+ {id:'b',x:c1,y:30,t:'1 day before|reminder',k:'ok'},
+ {id:'c',x:c2,y:30,t:'Due date|paid? Ledger checks',k:'plain'},
+ {id:'d',x:c3,y:30,t:'1 day after|chase',k:'wait'},
+ {id:'e',x:c4,y:30,t:'7 days after|second chase',k:'wait'},
+ {id:'f',x:c5,y:30,w:125,t:'14 days after|you call them',k:'bad'}
+],[{a:'a',b:'b'},{a:'b',b:'c'},{a:'c',b:'d'},{a:'d',b:'e'},{a:'e',b:'f',k:'bad'}]);
+draw('f6',1170,330,[
+ {id:'yc',x:c0,y:40,t:'You in Grok Bot|chat with Penny',k:'you'},
+ {id:'yd',x:c0,y:236,t:'You at the desk|look, query, ask',k:'you'},
+ {id:'pw',x:c1,y:40,t:'Penny Worth|needs 3 Vault values',k:'wait'},
+ {id:'db',x:c1,y:236,t:'Dashboard|Cloudflare + your 2FA',k:'wait'},
+ {id:'led',x:c2,y:138,t:'Ledger · Mac mini|same data, both doors',k:'wait'},
+ {id:'bk',x:c3,y:138,t:'The books|invoices, tax, VAT',k:'new'},
+ {id:'fd',x:c3,y:40,t:'Feeds|HMRC, bank and others',k:'new'},
+ {id:'adv',x:c3,y:236,t:'Tax position|questions for the accountant',k:'new'},
+ {id:'ob',x:c4,y:40,t:'Outbox|invoices + chases go out',k:'ok'}
+],[
+ {a:'yc',b:'pw'},{a:'yd',b:'db'},{a:'pw',b:'led'},{a:'db',b:'led'},
+ {a:'led',b:'bk'},{a:'fd',b:'bk'},{a:'bk',b:'adv'},{a:'pw',b:'ob',p:[[380,68],[400,68],[400,20],[812,20],[812,68],[830,68]],lx:606,ly:14,l:'writes rows, never sends'}
+]);
+const S=[
+ ['Outbox sheet','One row per customer email, full record','ok','Working','—'],
+ ['Client Records sheet','The one source of facts for 12 clients','wait','Working, 35 gaps','COS fills gaps'],
+ ['Mo, Penny Worth, Maddie Keyes','Write updates, invoices and approvals','wait','Built, paused','Unpause today'],
+ ['Checker','Passes, fixes or holds every row','ok','Checking','Accept your yes from anywhere'],
+ ['Sender','Sends APPROVED rows every 15 minutes','bad','STOP on','STOP to GO at 16:00'],
+ ['Alarms','Late, stuck or sent outside the system','ok','Working','—'],
+ ['Reply watchers','Customer replies come back to the writer','wait','Mo working, others being built','COS'],
+ ['08:30 walkthrough','Morning run-down from COS','ok','First one sent today','—'],
+ ['3-a-day update','Urgent, Waiting, Info at 09:00, 13:00, 16:30','wait','Practice runs','Live at switch-over'],
+ ['Rulebook and sign-off list','Voice, holding lines, what needs you','ok','Written','—'],
+ ['20 send rules','Grok Bot blocks sends that break a rule','wait','Written, not added','COS adds'],
+ ['Approval from anywhere','Your yes counts in Claude, COS or Maddie Keyes','bad','Not yet','COS today'],
+ ['One queue','Old Maddie items move into the Outbox','bad','Not yet','COS today'],
+ ['Fleet message','Points the other ~70 bots at the new desks','wait','Written, held','Goes out at switch-over'],
+ ['Ledger link','Penny reads and marks invoices in Ledger','wait','Code done, 15 tests pass','Switch on at the Mac mini'],
+ ['Ledger auto-chase off','Stops two systems chasing one invoice','wait','In the code','Switch on at the Mac mini'],
+ ['Dashboard on Cloudflare','Your view of the books, behind 2FA','bad','Not started','After the Ledger switch-on'],
+ ['Vault values','Three values that let Penny into Ledger','bad','Not created','After the Ledger switch-on'],
+ ['Old Maddie and old Penny','The old way of sending','wait','Still sending','Paused at switch-over'],
+ ['Stopgap','Claude sends from james@ and logs it','ok','Running','Ends at switch-over']
+];
+document.getElementById('st').innerHTML=S.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td><span class="pill p-${r[2]}">${esc(r[3])}</span></td><td>${esc(r[4])}</td></tr>`).join('');
 }
 </script>
 </body>
