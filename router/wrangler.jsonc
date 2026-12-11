@@ -1,0 +1,17 @@
+{
+  // Clementine intelligence router. Deploy: npx wrangler d1 migrations apply clementine-router --remote && npx wrangler deploy
+  "name": "clementine-router",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "vars": {
+    // Fill in the account id and gateway name from the AI Gateway dashboard.
+    "GATEWAY_BASE": "https://gateway.ai.cloudflare.com/v1/ACCOUNT_ID/clementine"
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "clementine-router", "database_id": "REPLACE_AFTER_d1_create", "migrations_dir": "migrations" }
+  ]
+  // Secrets (npx wrangler secret put NAME): ROUTER_KEYS, ADMIN_KEY, ANTHROPIC_API_KEY or BYOK in the gateway,
+  // optional CF_AIG_TOKEN, OPENAI_API_KEY, XAI_API_KEY.
+}
