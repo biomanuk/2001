@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clementine Labs 2.0: how the business runs</title>
+<meta name="claude:search" content="Vision for running a small AI company as a machine, not a chatbot: one shared record, fixed processes, an intelligence router that picks the right AI model for each job, and a decision model where reversible calls are made by the system and irreversible ones go to the founder. Flow diagrams, decision rules and build status. Like a system architecture overview or operating model.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: operating model, plain and exact. Same family as the plumbing diagram.
+   IDEA: a machine with one record in the middle and two doors for decisions.
+   COLOUR: white, ink, signal green band; purple = new, blue = James, amber = waiting. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f2ec);--mut:light-dark(#555a63,#9fb0a6);
+--card:light-dark(#ffffff,#0e1c15);--line:light-dark(#d9dde2,#24382d);
+--green:light-dark(#00a862,#2fd58a);--gt:light-dark(#eafaf2,#0f2a1d);
+--red:light-dark(#d62839,#ff6b78);--rt:light-dark(#fdecee,#2e1418);
+--amb:light-dark(#c77700,#ffb547);--at:light-dark(#fff5e3,#2b2110);
+--blue:light-dark(#2459d6,#7aa2ff);--bt:light-dark(#eaf0ff,#141d33);
+--pur:light-dark(#7a3cc4,#bb8cff);--pt:light-dark(#f4ecfd,#221632)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0 0 12px}
+h1{font-size:clamp(30px,4.4vw,50px)}h2{font-size:clamp(22px,2.6vw,30px)}
+h3{font:600 18px/1.2 "Space Grotesk",Inter,sans-serif;margin:0 0 8px}
+.lede{font-size:17px;max-width:70ch;color:var(--mut);margin:0}
+.hero{background:var(--green);color:#04150c}.hero .lede{color:#0d3320}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:28px;border-top:2px solid #04150c}
+.stats div{padding:14px 16px 4px 0}.stats b{display:block;font:700 clamp(28px,3.6vw,44px)/1 "Space Grotesk",sans-serif}.stats span{font-size:14px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scroll{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:600}.scroll a:hover{color:var(--green)}
+@media(min-width:900px){.scroll{position:sticky;top:0;background:var(--bg);z-index:2}}
+html{scroll-padding-top:72px}
+section{border-bottom:1px solid var(--line)}
+figure{margin:18px 0 0}
+.pane{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.pane svg{display:block;width:100%;min-width:980px;height:auto}
+figcaption{font-size:15px;color:var(--mut);margin-top:10px;max-width:82ch}
+.n rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.n text{fill:var(--ink);font:13px Inter,sans-serif}.n .h{font-weight:600}.n .s{font-size:11.5px;fill:var(--mut)}
+.k-ok rect{fill:var(--gt);stroke:var(--green)}.k-wait rect{fill:var(--at);stroke:var(--amb)}
+.k-you rect{fill:var(--bt);stroke:var(--blue)}.k-new rect{fill:var(--pt);stroke:var(--pur)}
+.k-bad rect{fill:var(--rt);stroke:var(--red)}.k-ghost rect{stroke-dasharray:5 4}
+.e{fill:none;stroke:var(--mut);stroke-width:1.6}.e.ok{stroke:var(--green)}.e.you{stroke:var(--blue)}.e.dash{stroke-dasharray:6 5}
+.el{font:11.5px Inter,sans-serif;fill:var(--mut)}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin-top:14px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1.5px solid}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:22px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.door{border:2px solid var(--line);border-radius:12px;padding:18px 20px}
+.door.one{border-color:var(--blue);background:var(--bt)}.door.two{border-color:var(--green);background:var(--gt)}
+.door h3{font-size:21px}.door p{margin:6px 0 10px}
+ul.tight{padding-left:20px;margin:0}ul.tight li{margin:4px 0}
+.rules{counter-reset:r;list-style:none;padding:0;max-width:86ch}
+.rules li{counter-increment:r;padding:10px 0 10px 46px;position:relative;border-bottom:1px solid var(--line)}
+.rules li::before{content:counter(r);position:absolute;left:0;top:8px;font:700 22px/1 "Space Grotesk",sans-serif;color:var(--green)}
+.rules b{font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:99px;white-space:nowrap}
+.p-ok{background:var(--gt);color:var(--green)}.p-wait{background:var(--at);color:var(--amb)}.p-you{background:var(--bt);color:var(--blue)}
+.day{display:grid;grid-template-columns:90px minmax(0,1fr);gap:4px 16px;max-width:80ch;margin-top:12px}
+.day b{font-family:"Space Grotesk",sans-serif}
+.not{font:600 clamp(18px,2vw,22px)/1.3 "Space Grotesk",sans-serif;max-width:60ch;margin:18px 0 0}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="wrap">
+<h1>Clementine Labs 2.0: not another chatbot</h1>
+<p class="lede">A business that runs as a machine. One record holds every fact. Fixed processes move the work. A router picks the right brain for each job. You make only the one-way decisions, with a tap.</p>
+<div class="stats">
+ <div><b>1</b><span>record for the whole business</span></div>
+ <div><b>6</b><span>processes that never forget</span></div>
+ <div><b>1</b><span>sender. Bots can't send</span></div>
+ <div><b>1</b><span>decision model: typed answers + confidence</span></div>
+</div>
+</div></header>
+
+<nav class="scroll" aria-label="Sections">
+ <a href="#machine">The machine</a><a href="#doors">Decisions</a><a href="#router">Intelligence router</a>
+ <a href="#day">Your day</a><a href="#who">Who does what</a><a href="#status">Built so far</a>
+</nav>
+
+<section class="band" id="machine"><div class="wrap">
+<h2>The machine</h2>
+<p class="lede">Work comes in on the left. It goes through one front door, into a fixed process, and out to customers and to you. Every process reads and writes the same record and asks the same router for thinking.</p>
+<p class="not">You don't chat to it. It tells you what it did, and asks only what it must.</p>
+<figure><div class="pane"><svg id="f1" role="img" aria-label="Inputs flow through one front door into six fixed processes, which share one record, fixed rules and an intelligence router, and come out through one sender, the Live page, the customer view and Ledger, to customers and James."></svg></div>
+<figcaption>Bots (Grok Bot, Claude, ChatGPT, Muse) still do the thinking and writing. They hand it in through the front door; the Hub decides what happens next.</figcaption></figure>
+<div class="key">
+ <span><i style="background:var(--pt);border-color:var(--pur)"></i>New in 2.0</span>
+ <span><i style="background:var(--gt);border-color:var(--green)"></i>Goes out</span>
+ <span><i style="background:var(--bt);border-color:var(--blue)"></i>You</span>
+</div>
+</div></section>
+
+<section class="band" id="doors"><div class="wrap">
+<h2>Decisions: Jev answers, the rules say who acts</h2>
+<p class="lede">Chat models write prose. Decisions need answers code can branch on. Jev (TypeSafe) takes the facts and a set of small typed questions, and returns each answer with a confidence. The Hub's code combines them. No prompt guesswork, no parsing.</p>
+<p class="not">Every judgement is split into gut-check questions. Confident and reversible: the machine acts. Unsure or irreversible: it comes to you.</p>
+<figure><div class="pane"><svg id="f3" role="img" aria-label="Something to judge is split into small typed questions, answered by Jev with a confidence. Code combines the answers with hard stops. Confident and reversible: the machine acts and logs it. Unsure: a bigger model looks again. Can't be undone: it goes to James."></svg></div>
+<figcaption>Example: a draft to Scanstrut. "Does it state a price?" yes/no. "Is it bad news?" yes/no. "Which customer is it about?" pick one. "How urgent?" score 1–5. Four answers, one call.</figcaption></figure>
+<div class="cols">
+ <div class="door two"><h3>Two-way: the machine decides</h3>
+ <p>Can be undone. Fast beats perfect. Logged, so you can see and reverse.</p>
+ <ul class="tight">
+  <li>Weekly notes, replies, logistics</li>
+  <li>Invoices, reminders and chases at agreed amounts</li>
+  <li>Thank-you to a new enquiry (wording you approved once)</li>
+  <li>Sorting the inbox, scoring a lead, which model answers</li>
+  <li>Starting an idea trial with a test, a bar and an end date</li>
+ </ul></div>
+ <div class="door one"><h3>One-way: you decide</h3>
+ <p>Hard to undo. Comes to your phone with Send / No.</p>
+ <ul class="tight">
+  <li>Prices and quotes</li>
+  <li>Scope, terms and contracts</li>
+  <li>Bad news, delays and apologies</li>
+  <li>First contact, and new meetings or demos</li>
+  <li>Money moves and filings. Moving a customer's stage. Keeping or killing an idea</li>
+ </ul></div>
+</div>
+<h3 style="margin-top:28px">How decisions are made</h3>
+<ol class="rules">
+ <li><b>Ask small questions, combine in code.</b> "Is this a price?", not "is this email OK?". Weights live in code, so changing a priority is one number, not a rewritten prompt.</li>
+ <li><b>Confidence is the gate.</b> Below the bar, the question goes up: to a bigger model, then to you. Never a silent guess.</li>
+ <li><b>Hard stops never ask a model.</b> Wrong recipient, "Hi James", an amount nobody agreed: blocked in code, every time.</li>
+ <li><b>Nothing waits in silence.</b> A one-way door reminds you every 2 hours and turns urgent after 3. An idea comes back on its end date.</li>
+ <li><b>Your yes counts wherever you say it.</b> Kept word for word, with where you said it.</li>
+ <li><b>Locks, not words.</b> A bot that mustn't do something doesn't have the tool.</li>
+</ol>
+</div></section>
+
+
+<section class="band" id="router"><div class="wrap">
+<h2>The intelligence router</h2>
+<p class="lede">One switch on Cloudflare in front of every AI model. Decisions go to Jev; writing goes to Claude. The process names the job; the router picks the model, goes through AI Gateway, falls back if a model fails, keeps to the daily cap and logs the cost.</p>
+<figure><div class="pane"><svg id="f2" role="img" aria-label="A job from the Hub goes to the router on Cloudflare, which reads the route from a D1 table, calls the model through AI Gateway, logs the spend, and returns a checked answer. Small jobs go to Haiku, writing to Sonnet, hard thinking to Opus; Grok and ChatGPT can be added."></svg></div>
+<figcaption>Small jobs cost pennies; the top model is only used where the thinking is hard. You change a route by changing one row, without touching any code.</figcaption></figure>
+</div></section>
+
+<section class="band" id="day"><div class="wrap">
+<h2>Your day</h2>
+<div class="day">
+ <b>08:30</b><span>Money runs. Today's invoices, reminders and chases go out. Calls you need to make land on your list.</span>
+ <b>09:00</b><span>One message: sent, waiting on you, stuck. Customers who haven't heard from us in a week are named.</span>
+ <b>All day</b><span>One-way doors arrive on your phone. Tap Send or No. Everything else just happens.</span>
+ <b>13:00</b><span>Midday update.</span>
+ <b>16:30</b><span>End of day: the three numbers.</span>
+ <b>Any time</b><span>The Live page shows the whole business: live customers, testers, leads, open and finished projects, ideas running, what happened.</span>
+</div>
+</div></section>
+
+<section class="band" id="who"><div class="wrap">
+<h2>Who does what</h2>
+<table>
+<thead><tr><th>Part</th><th>Does</th><th>Never</th></tr></thead>
+<tbody>
+<tr><td><b>Bots</b><br><small>Grok Bot, Claude, ChatGPT, Muse</small></td><td>Think, research, write, build. Hand work to the Hub.</td><td>Send to customers. Approve. Move a stage.</td></tr>
+<tr><td><b>The Hub</b><br><small>processes on Temporal</small></td><td>Runs the six processes. Checks every email. Remembers every fact. Sends.</td><td>Make a one-way decision.</td></tr>
+<tr><td><b>The router</b><br><small>Cloudflare</small></td><td>Picks the model for each job. Falls back. Caps and logs spend.</td><td>Decide what happens next.</td></tr>
+<tr><td><b>The record</b></td><td>Holds every customer, project, promise, email, decision and idea.</td><td>Live in a chat or a bot's memory.</td></tr>
+<tr><td><b>You</b></td><td>One-way doors. Selling. Calls.</td><td>Chase a bot to find out what happened.</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="status"><div class="wrap">
+<h2>Built so far</h2>
+<table>
+<thead><tr><th>Piece</th><th>State</th><th>Next</th></tr></thead>
+<tbody>
+<tr><td>Hub: record, rules, 6 processes, Live page, client feed, bot plug-in</td><td><span class="pill p-ok">Built · 28 tests pass</span></td><td>Put on a server</td></tr>
+<tr><td>Intelligence router on Cloudflare</td><td><span class="pill p-wait">Built · test setup being fixed</span></td><td>Deploy with your Cloudflare account</td></tr>
+<tr><td>Doors: who decides what</td><td><span class="pill p-ok">In the rules</span></td><td>&nbsp;</td></tr>
+<tr><td>Jev for decisions</td><td><span class="pill p-wait">Designed</span></td><td>Plug into the router once we have its API</td></tr>
+<tr><td>Reading replies from the mailboxes</td><td><span class="pill p-wait">Next</span></td><td>Gmail watch per desk</td></tr>
+<tr><td>Customers' people and emails</td><td><span class="pill p-wait">To load</span></td><td>From the Client Records sheet</td></tr>
+<tr><td>Google sign-in per desk mailbox</td><td><span class="pill p-you">You</span></td><td>Once each, then real sending</td></tr>
+<tr><td>Ledger link on the Mac mini</td><td><span class="pill p-you">You</span></td><td>Approve its commands at the Mac</td></tr>
+</tbody></table>
+</div></section>
+
+<script>
+{
+const C=[10,215,420,625,830,1035],W=165,H=56;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function draw(id,vw,vh,nodes,edges){
+  const N={};nodes.forEach(n=>{n.w=n.w||W;n.h=n.h||H;N[n.id]=n});
+  let s=`<defs>${['m','ok','you'].map(k=>`<marker id="${id}${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(${k=='ok'?'--green':k=='you'?'--blue':'--mut'})"/></marker>`).join('')}</defs>`;
+  let lab='';
+  edges.forEach(e=>{
+    const a=N[e.a],b=N[e.b];let p=e.p,lx,ly,anc='middle';
+    if(e.y!==undefined){p=[[a.x+a.w,e.y],[b.x,e.y]];lx=(a.x+a.w+b.x)/2;ly=e.y-6}
+    else if(!p){
+      if(Math.abs(a.x-b.x)<5){const x=a.x+a.w/2,up=b.y<a.y;p=[[x,up?a.y:a.y+a.h],[x,up?b.y+b.h:b.y]];lx=x+7;ly=(p[0][1]+p[1][1])/2+4;anc='start'}
+      else{const x1=a.x+a.w,y1=a.y+a.h/2,x2=b.x,y2=b.y+b.h/2,mx=e.mx||x2-16;
+        p=Math.abs(y1-y2)<1?[[x1,y1],[x2,y2]]:[[x1,y1],[mx,y1],[mx,y2],[x2,y2]];
+        lx=(x1+(p.length>2?mx:x2))/2;ly=y1-7}
+    }else{lx=e.lx;ly=e.ly;anc=e.anc||'middle'}
+    const k=e.k||'';
+    s+=`<path class="e ${k}" d="M${p.map(q=>q.join(' ')).join('L')}" marker-end="url(#${id}${k.includes('ok')?'ok':k.includes('you')?'you':'m'})"/>`;
+    if(e.l)lab+=`<text class="el" x="${lx}" y="${ly}" text-anchor="${anc}">${esc(e.l)}</text>`;
+  });
+  nodes.forEach(n=>{
+    const L=n.t.split('|'),cy=n.top?n.y+22:n.y+n.h/2-(L.length-1)*8+4;
+    s+=`<g class="n k-${n.k||'plain'}${n.k=='ghost'?' k-ghost':''}"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="8"/>${L.map((t,i)=>`<text x="${n.x+n.w/2}" y="${cy+i*16}" text-anchor="middle" class="${i?'s':'h'}">${esc(t)}</text>`).join('')}</g>`;
+  });
+  const svg=document.getElementById(id);svg.setAttribute('viewBox',`0 0 ${vw} ${vh}`);svg.innerHTML=s+lab;
+}
+const [c0,c1,c2,c3,c4,c5]=C, R=[30,130,230,330,430,530], m=r=>r+H/2;
+draw('f1',1210,610,[
+ {id:'i0',x:c0,y:R[0],t:'Customer emails|replies, questions'},
+ {id:'i1',x:c0,y:R[1],t:'New enquiries|web, phone, intros'},
+ {id:'i2',x:c0,y:R[2],t:'Money due|from Ledger'},
+ {id:'i3',x:c0,y:R[3],t:'The clock|08:30 · hourly · 3 updates'},
+ {id:'i4',x:c0,y:R[4],t:'Ideas to try|from you or a bot'},
+ {id:'i5',x:c0,y:R[5],t:'Bots\' work|Grok Bot, Claude, ChatGPT'},
+ {id:'fd',x:c1,y:R[0],h:R[5]+H-R[0],t:'Front door|one plug for every bot|a key each|can hand in work|can\'t send or approve',k:'new'},
+ {id:'p0',x:c2,y:R[0],t:'Customer email|check · your yes? · send',k:'new'},
+ {id:'p1',x:c2,y:R[1],t:'Lead intake|record · thank · brief you',k:'new'},
+ {id:'p2',x:c2,y:R[2],t:'Money cycle|invoice · remind · chase',k:'new'},
+ {id:'p3',x:c2,y:R[3],t:'Weekly rhythm|nobody silent 7 days',k:'new'},
+ {id:'p4',x:c2,y:R[4],t:'Idea trials|test · bar · end date',k:'new'},
+ {id:'p5',x:c2,y:R[5],t:'Your updates|09:00 · 13:00 · 16:30',k:'new'},
+ {id:'sh',x:c3,y:R[0],h:R[5]+H-R[0],t:'Shared by every process',k:'new',top:1},
+ {id:'mem',x:c3+12,y:82,w:W-24,h:120,t:'The record|every customer, project,|promise, email,|decision, idea'},
+ {id:'rul',x:c3+12,y:232,w:W-24,h:120,t:'The rules|in code, not prompts|one-way doors|go to you'},
+ {id:'rtr',x:c3+12,y:382,w:W-24,h:120,t:'The router|Cloudflare|Jev decides|Claude writes'},
+ {id:'o0',x:c4,y:R[0]+20,t:'One sender|Gmail, a box per desk',k:'ok'},
+ {id:'o1',x:c4,y:R[2]-10,t:'Client view|clementineland.app',k:'ok'},
+ {id:'o2',x:c4,y:R[3]+30,t:'Live page + Send/No|on your phone',k:'you'},
+ {id:'o3',x:c4,y:R[5],t:'Ledger|marked sent, chased'},
+ {id:'cu',x:c5,y:R[1],w:150,t:'Customers|hear from us on time',k:'ok'},
+ {id:'yu',x:c5,y:R[4]-30,w:150,t:'You|one-way doors only',k:'you'}
+],[
+ ...[0,1,2,3,4,5].map(i=>({a:'i'+i,b:'fd',y:m(R[i])})),
+ ...[0,1,2,3,4,5].map(i=>({a:'fd',b:'p'+i,y:m(R[i])})),
+ ...[0,1,2,3,4,5].map(i=>({a:'p'+i,b:'sh',y:m(R[i])})),
+ {a:'sh',b:'o0',y:m(R[0]+20),k:'ok'},{a:'sh',b:'o1',y:m(R[2]-10),k:'ok'},{a:'sh',b:'o2',y:m(R[3]+30),k:'you'},{a:'sh',b:'o3',y:m(R[5])},
+ {a:'o0',b:'cu',k:'ok'},{a:'o1',b:'cu',k:'ok'},{a:'o2',b:'yu',k:'you'}
+]);
+draw('f2',1210,430,[
+ {id:'job',x:c0,y:180,t:'A process needs thinking|e.g. "judge_email"'},
+ {id:'rt',x:c1,y:180,t:'The router|Cloudflare Worker',k:'new'},
+ {id:'tbl',x:c2,y:60,t:'Routes table|job → model chain (D1)',k:'new'},
+ {id:'gw',x:c2,y:180,t:'AI Gateway|keys, logs, caching',k:'new'},
+ {id:'log',x:c2,y:300,t:'Spend log|cost per job, daily cap',k:'new'},
+ {id:'jv',x:c3,y:20,t:'Jev (TypeSafe)|decisions + confidence',k:'new'},
+ {id:'hk',x:c3,y:100,t:'Haiku|sort mail, quick checks'},
+ {id:'sn',x:c3,y:180,t:'Sonnet|notes, reminders, chases'},
+ {id:'op',x:c3,y:260,t:'Opus|lead briefs, hard calls'},
+ {id:'gr',x:c3,y:340,t:'Grok · ChatGPT|optional, same switch',k:'ghost'},
+ {id:'ans',x:c4+40,y:180,t:'Checked answer|back to the process',k:'ok'}
+],[
+ {a:'job',b:'rt'},{a:'rt',b:'tbl',mx:c2-20},{a:'rt',b:'gw'},{a:'rt',b:'log',mx:c2-20},
+ {a:'gw',b:'jv',mx:c3-20},{a:'gw',b:'hk',mx:c3-20},{a:'gw',b:'sn',mx:c3-20},{a:'gw',b:'op',mx:c3-20},{a:'gw',b:'gr',mx:c3-20,k:'dash'},
+ {a:'sn',b:'ans',k:'ok',p:[[c3+165,208],[c4+40,208]],lx:c4+122,ly:256,l:'a model fails? the next in the chain answers'}
+]);
+draw('f3',1210,330,[
+ {id:'in',x:c0,y:130,t:'Something to judge|draft, lead, reply'},
+ {id:'qs',x:c1,y:130,t:'Small typed questions|yes/no · pick one · score'},
+ {id:'jv',x:c2,y:130,t:'Jev|answers + confidence',k:'new'},
+ {id:'cf',x:c3,y:130,t:'Code combines|+ hard stops',k:'new'},
+ {id:'act',x:c4,y:30,t:'Machine acts|confident, can be undone',k:'ok'},
+ {id:'big',x:c4,y:130,t:'Bigger model|unsure? look again'},
+ {id:'you',x:c4,y:230,t:'You: Send / No|can\'t be undone',k:'you'},
+ {id:'lg',x:c5,y:30,w:150,t:'Logged|you can reverse it',k:'ok'}
+],[
+ {a:'in',b:'qs'},{a:'qs',b:'jv'},{a:'jv',b:'cf'},
+ {a:'cf',b:'act',k:'ok',mx:c4-20},{a:'cf',b:'big'},{a:'cf',b:'you',k:'you',mx:c4-20},
+ {a:'act',b:'lg',k:'ok'},{a:'big',b:'you',k:'you'}
+]);
+
+}
+</script>
+</body>
+</html>
