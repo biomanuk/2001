@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email plumbing: before, now, target</title>
+<meta name="claude:search" content="Three flowcharts of how client and invoice emails move through a team of AI bots: the old way, the current half-built state, and the target system. Coloured boxes show what works, what is waiting and what is broken, with a short list of steps that close the gap. Like a process map or system diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: work document, newspaper graphics desk, plain and exact.
+   IDEA: a plumber's schematic: pipes, valves, a red tag where it's shut.
+   PICTURE: three hand-drawn flow diagrams, before / now / target.
+   COLOUR and TYPE: white, ink, signal green band; red = shut, amber = waiting. Space Grotesk + Inter.
+   LAYOUT: finding first, figures row, then the three diagrams stacked, then the fix list. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f2ec);--mut:light-dark(#555a63,#9fb0a6);
+--card:light-dark(#ffffff,#0e1c15);--line:light-dark(#d9dde2,#24382d);
+--green:light-dark(#00a862,#2fd58a);--gt:light-dark(#eafaf2,#0f2a1d);
+--red:light-dark(#d62839,#ff6b78);--rt:light-dark(#fdecee,#2e1418);
+--amb:light-dark(#c77700,#ffb547);--at:light-dark(#fff5e3,#2b2110);
+--blue:light-dark(#2459d6,#7aa2ff);--bt:light-dark(#eaf0ff,#141d33);
+--pur:light-dark(#7a3cc4,#bb8cff);--pt:light-dark(#f4ecfd,#221632)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0 0 12px}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(22px,2.6vw,30px);margin-top:8px}
+.lede{font-size:17px;max-width:68ch;color:var(--mut);margin:0}
+.hero{background:var(--green);color:#04150c}
+.hero .lede{color:#0d3320}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;border-top:2px solid #04150c}
+.stats div{padding:14px 16px 4px 0}
+.stats b{display:block;font:700 clamp(28px,3.6vw,44px)/1 "Space Grotesk",sans-serif}
+.stats span{font-size:14px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scroll{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:600}.scroll a:hover{color:var(--green)}
+@media(min-width:900px){.scroll{position:sticky;top:0;background:var(--bg);z-index:2}}
+html{scroll-padding-top:72px}
+section{border-bottom:1px solid var(--line)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;margin-bottom:10px}
+.t-red{background:var(--rt);color:var(--red)}.t-amb{background:var(--at);color:var(--amb)}.t-grn{background:var(--gt);color:var(--green)}
+figure{margin:18px 0 0}
+.pane{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.pane svg{display:block;width:100%;min-width:980px;height:auto;color:var(--ink)}
+figcaption{font-size:15px;color:var(--mut);margin-top:10px;max-width:80ch}
+.n rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.n text{fill:var(--ink);font:13px Inter,sans-serif}.n .h{font-weight:600}.n .s{font-size:11.5px;fill:var(--mut)}
+.k-ok rect{fill:var(--gt);stroke:var(--green)}.k-bad rect{fill:var(--rt);stroke:var(--red)}
+.k-wait rect{fill:var(--at);stroke:var(--amb)}.k-you rect{fill:var(--bt);stroke:var(--blue)}
+.k-new rect{fill:var(--pt);stroke:var(--pur)}.k-ghost rect{stroke-dasharray:5 4}
+.k-bad .h{fill:var(--red)}
+.e{fill:none;stroke:var(--mut);stroke-width:1.6}
+.e.bad{stroke:var(--red)}.e.ok{stroke:var(--green)}.e.dash{stroke-dasharray:6 5}
+.el{font:11.5px Inter,sans-serif;fill:var(--mut)}.el.bad{fill:var(--red)}.el.ok{fill:var(--green)}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin-top:14px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1.5px solid}
+ol.fix{padding-left:22px;max-width:80ch}ol.fix li{margin:8px 0}
+ol.fix b{font-weight:600}
+.who{font-size:13px;font-weight:600;color:var(--green);margin-left:6px;white-space:nowrap}
+.who.j{color:var(--blue)}
+small{color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="wrap">
+<h1>The new email system is built but switched off, and your yes doesn't reach it</h1>
+<p class="lede">How client and invoice emails used to move, how they move today (11 Dec), and where we're taking them. Red marks where it's shut, amber where it's waiting, green where it's running.</p>
+<div class="stats">
+<div><b>21</b><span>items waiting on you this morning</span></div>
+<div><b>0</b><span>emails sent by the new system</span></div>
+<div><b>1</b><span>sent today via stopgap (Charterhouse)</span></div>
+<div><b>4</b><span>steps to switch it on</span></div>
+</div>
+</div></header>
+<nav class="scroll"><a href="#before">1. Before</a><a href="#now">2. Now</a><a href="#target">3. Target</a><a href="#gap">Closing the gap</a></nav>
+
+<section class="band" id="before"><div class="wrap">
+<span class="tag t-red">Up to 9 Dec</span>
+<h2>Before: one PA bot drafted everything, then waited for you</h2>
+<figure><div class="pane"><svg id="f1" role="img" aria-label="Old way: bots drafted, then waited for James to type GO; when he missed it, emails stuck."></svg></div>
+<figcaption>Every email needed a typed GO in the bot's own chat. Miss one and it sat there. Other bots sometimes sent on their own, with no check and no record.</figcaption></figure>
+</div></section>
+
+<section class="band" id="now"><div class="wrap">
+<span class="tag t-amb">Today, 11 Dec</span>
+<h2>Now: two systems running side by side, neither one sending</h2>
+<figure><div class="pane"><svg id="f2" role="img" aria-label="Current state: new system built but STOP is on and the bots are paused; approvals given in Claude don't reach it; the old queue still waits for GO."></svg></div>
+<figcaption>COS built the new system on 10 Dec: the writers, the Outbox, the Checker, the Sender and the alarms. But STOP is on and the writers are paused. A yes you give in Claude or to COS is never recorded. The old Maddie queue still waits for its GO. The only thing moving is Claude sending from james@ as a stopgap.</figcaption></figure>
+</div></section>
+
+<section class="band" id="target"><div class="wrap">
+<span class="tag t-grn">Where we're going</span>
+<h2>Target: one queue, one record, and your yes counts wherever you give it</h2>
+<figure><div class="pane"><svg id="f3" role="img" aria-label="Target: writers fill one Outbox, the Checker sends routine emails straight out and puts sign-off items in James's three-a-day update; his answer from anywhere approves them."></svg></div>
+<figcaption>Bots do about 80% of the work: routine emails pass the Checker and go out every 15 minutes. You do about 20%: prices, scope, bad news, first contact and new meetings come to you three times a day, and you answer from wherever you are. Penny works from Ledger. Replies feed back round.</figcaption></figure>
+<div class="key">
+<span><i style="background:var(--gt);border-color:var(--green)"></i>Running</span>
+<span><i style="background:var(--at);border-color:var(--amb)"></i>Waiting</span>
+<span><i style="background:var(--rt);border-color:var(--red)"></i>Shut or broken</span>
+<span><i style="background:var(--bt);border-color:var(--blue)"></i>You</span>
+<span><i style="background:var(--pt);border-color:var(--pur)"></i>Bot or Ledger</span>
+</div>
+</div></section>
+
+<section class="band" id="gap"><div class="wrap">
+<h2>Closing the gap between Now and Target</h2>
+<ol class="fix">
+<li><b>Your yes counts anywhere</b>: in Claude, to COS or to Maddie Keyes, logged word for word in the "James said" column. <span class="who">COS today</span></li>
+<li><b>One queue</b>: old Maddie's open items move into the Outbox, and she stops drafting customer email. <span class="who">COS today</span></li>
+<li><b>Unpause the writers</b> and the Checker, and add the send rules. <span class="who">COS; you only if Grok Bot forces it</span></li>
+<li><b>STOP to GO</b> at 16:00, once the first real send passes. Old Maddie and old Penny stop sending, and the fleet message goes out. <span class="who">COS</span></li>
+<li><b>Switch Ledger on</b> at the Mac mini and point Penny Worth at it. <span class="who j">You: one tap on the trust card</span></li>
+</ol>
+<p><small>Built from the Outbox sheet and COS's 10 Dec report. Row numbers refer to the Outbox tab.</small></p>
+</div></section>
+
+<script>
+{
+const C=[10,215,420,625,830,1035],W=165,H=56;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function draw(id,vw,vh,nodes,edges){
+  const N={};nodes.forEach(n=>{n.w=n.w||W;n.h=n.h||H;N[n.id]=n});
+  let s=`<defs>${['m','bad','ok'].map(k=>`<marker id="${id}${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(${k=='bad'?'--red':k=='ok'?'--green':'--mut'})"/></marker>`).join('')}</defs>`;
+  let lab='';
+  edges.forEach(e=>{
+    const a=N[e.a],b=N[e.b];let p=e.p,lx,ly,anc='middle';
+    if(!p){
+      if(Math.abs(a.x-b.x)<5){const x=a.x+a.w/2,up=b.y<a.y;p=[[x,up?a.y:a.y+a.h],[x,up?b.y+b.h:b.y]];lx=x+7;ly=(p[0][1]+p[1][1])/2+4;anc='start'}
+      else{const x1=a.x+a.w,y1=a.y+a.h/2,x2=b.x,y2=b.y+b.h/2,mx=e.mx||x2-16;
+        p=Math.abs(y1-y2)<1?[[x1,y1],[x2,y2]]:[[x1,y1],[mx,y1],[mx,y2],[x2,y2]];
+        lx=(x1+(p.length>2?mx:x2))/2;ly=y1-7}
+    }else{lx=e.lx;ly=e.ly;anc=e.anc||'middle'}
+    const k=e.k||'';
+    s+=`<path class="e ${k}" d="M${p.map(q=>q.join(' ')).join('L')}" marker-end="url(#${id}${k.includes('bad')?'bad':k.includes('ok')?'ok':'m'})"/>`;
+    if(e.l)lab+=`<text class="el ${k}" x="${lx}" y="${ly}" text-anchor="${anc}">${esc(e.l)}</text>`;
+  });
+  nodes.forEach(n=>{
+    const L=n.t.split('|'),cy=n.y+n.h/2-(L.length-1)*7.5+4;
+    s+=`<g class="n k-${n.k||'plain'}${n.k=='ghost'?' k-ghost':''}"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="8"/>${L.map((t,i)=>`<text x="${n.x+n.w/2}" y="${cy+i*15}" text-anchor="middle" class="${i?'s':'h'}">${esc(t)}</text>`).join('')}</g>`;
+  });
+  const svg=document.getElementById(id);svg.setAttribute('viewBox',`0 0 ${vw} ${vh}`);svg.innerHTML=s+lab;
+}
+const [c0,c1,c2,c3,c4,c5]=C;
+draw('f1',1005,320,[
+ {id:'j',x:c0,y:132,t:'You|brain dumps, voice notes',k:'you'},
+ {id:'m',x:c1,y:30,t:'Old Maddie · PA|drafts every client email'},
+ {id:'p',x:c1,y:132,t:'Old Penny|drafts invoices'},
+ {id:'o',x:c1,y:234,t:'~70 other bots|Job bots, Muse Mo'},
+ {id:'g1',x:c2,y:30,t:'Waits for "GO MM-xxx"|typed in Maddie\'s chat',k:'wait'},
+ {id:'g2',x:c2,y:132,t:'Waits for "send it"|typed in Penny\'s chat',k:'wait'},
+ {id:'sn',x:c3,y:30,t:'Sent, if you said GO|from james@ or penny@',k:'ok'},
+ {id:'st',x:c3,y:132,t:'STUCK|you miss it, 21 pile up',k:'bad'},
+ {id:'lk',x:c3,y:234,t:'Sent unchecked|no record, no Checker',k:'bad'},
+ {id:'c',x:c4,y:132,t:'Customers|hear late, or nothing',k:'bad'}
+],[
+ {a:'j',b:'m'},{a:'j',b:'p'},{a:'j',b:'o'},{a:'m',b:'g1'},{a:'p',b:'g2'},{a:'o',b:'lk',k:'bad'},
+ {a:'g1',b:'sn',k:'ok'},{a:'g1',b:'st',k:'bad',mx:600},{a:'g2',b:'st',k:'bad'},
+ {a:'sn',b:'c',k:'ok'},{a:'st',b:'c',k:'bad'},{a:'lk',b:'c',k:'bad'}
+]);
+draw('f2',1170,610,[
+ {id:'j',x:c0,y:252,t:'You',k:'you'},
+ {id:'yes',x:c1,y:30,t:'Your yes|given in Claude or to COS',k:'you'},
+ {id:'wr',x:c1,y:140,t:'3 new writers|PAUSED till you type Go',k:'wait'},
+ {id:'old',x:c1,y:350,t:'Old Maddie queue|21 items, MM-8xx',k:'wait'},
+ {id:'lk',x:c1,y:450,t:'Muse Mo, old Penny|still send outside',k:'wait'},
+ {id:'void',x:c2,y:30,t:'GOES NOWHERE|never reaches the Outbox',k:'bad'},
+ {id:'ob',x:c2,y:140,t:'Outbox sheet|one row per email',k:'ok'},
+ {id:'og',x:c2,y:350,t:'Waits for GO|in old Maddie\'s chat',k:'bad'},
+ {id:'al',x:c2,y:450,t:'Alarms|flag sends outside',k:'ok'},
+ {id:'wf',x:c3,y:30,t:'WAITING FOR YOU|8 rows',k:'wait'},
+ {id:'ck',x:c3,y:140,t:'Checker|pass · fix · needs you',k:'ok'},
+ {id:'led',x:c3,y:450,t:'Ledger · Penny\'s brain|built, not switched on',k:'wait'},
+ {id:'sg',x:c3,y:540,t:'Stopgap: Claude sends|from james@, logs it',k:'you'},
+ {id:'sd',x:c4,y:140,t:'Sender|sends APPROVED rows',k:'ok'},
+ {id:'stop',x:c4,y:250,t:'STOP switch ON|nothing sends',k:'bad'},
+ {id:'c',x:c5,y:252,w:125,t:'Customers|still waiting',k:'bad'}
+],[
+ {a:'j',b:'yes'},{a:'j',b:'wr'},{a:'j',b:'old'},{a:'j',b:'sg',mx:199},
+ {a:'yes',b:'void',k:'bad'},
+ {a:'wr',b:'ob'},{a:'ob',b:'ck'},{a:'ck',b:'wf',l:'needs you'},{a:'ck',b:'sd'},
+ {a:'sd',b:'stop',k:'bad'},{a:'stop',b:'c',k:'bad'},
+ {a:'wf',b:'c',k:'bad',mx:1022},{a:'old',b:'og'},{a:'og',b:'c',k:'bad',mx:1012},
+ {a:'lk',b:'al',l:'caught'},{a:'sg',b:'c',k:'ok',mx:1002,l:'Charterhouse sent'}
+]);
+draw('f3',1170,430,[
+ {id:'tr',x:c0,y:150,h:62,t:'Triggers|emails in, brain dumps|08:30 money walk',k:'you'},
+ {id:'note',x:c1,y:40,t:'Old Maddie + old Penny|paused for sending',k:'ghost'},
+ {id:'wr',x:c1,y:150,t:'Mo · Penny · Maddie K|write rows, never send',k:'new'},
+ {id:'led',x:c1,y:270,t:'Ledger|Penny\'s brain + dashboard',k:'new'},
+ {id:'ob',x:c2,y:150,t:'Outbox|ONE queue, one record',k:'ok'},
+ {id:'up',x:c3,y:40,t:'Your update|09:00 · 13:00 · 16:30',k:'you'},
+ {id:'ck',x:c3,y:150,t:'Checker|on your sign-off list?',k:'ok'},
+ {id:'fx',x:c3,y:270,t:'FIX|back to writer',k:'wait'},
+ {id:'yes',x:c4,y:40,t:'You answer anywhere|logged word for word',k:'you'},
+ {id:'sd',x:c4,y:150,t:'APPROVED → Sender|every 15 min, STOP = GO',k:'ok'},
+ {id:'c',x:c5,y:150,w:125,t:'Customers|updated on time',k:'ok'},
+ {id:'wt',x:c5,y:270,w:125,t:'Reply watchers|+ alarms'}
+],[
+ {a:'tr',b:'wr'},{a:'wr',b:'ob'},{a:'ob',b:'ck'},{a:'ck',b:'sd',k:'ok'},
+ {a:'ck',b:'up',l:'price, scope, bad news'},{a:'up',b:'yes'},{a:'yes',b:'sd',k:'ok'},{a:'sd',b:'c',k:'ok'},
+ {a:'ck',b:'fx',l:'wrong'},{a:'fx',b:'ob',p:[[625,298],[502,298],[502,206]],k:'dash'},
+ {a:'led',b:'wr',l:'who owes what'},
+ {a:'sd',b:'led',p:[[912,206],[912,360],[297,360],[297,326]],k:'dash',l:'marks sent / chased',lx:604,ly:353},
+ {a:'c',b:'wt',l:'replies'},
+ {a:'wt',b:'tr',p:[[1097,326],[1097,405],[92,405],[92,212]],k:'dash',l:'back round',lx:604,ly:398}
+]);
+}
+</script>
+</body>
+</html>
