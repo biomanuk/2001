@@ -36,8 +36,12 @@ Proof means a row number, a routine name and its last run time, a message id, or
 15. Which bots can still send customer email outside the Outbox today? Name them, Muse "Mo" included.
 16. Is the fleet message written and ready? Paste it.
 
+**Agents outside Grok Bot**
+17. Do you know about Wills (Muse, my personal life), Mo (Muse) and Manuel (ChatGPT, special projects)? Can you route to and chase each one?
+18. Manuel tests through mo.ellis@. What will the reply watcher and alarms do with those tests once we switch on? Set Manuel up with its own test mailbox before 16:00.
+
 **Me**
-17. List everything you still need from me, as exact lines I paste and where I paste them. Keep it to a maximum of 5.
+19. List everything you still need from me, as exact lines I paste and where I paste them. Keep it to a maximum of 5.
 
 ## Part 2: today's work, done by you, not me
 
@@ -49,6 +53,8 @@ Proof means a row number, a routine name and its last run time, a message id, or
 6. **Send rules.** Add them yourself. If Grok Bot truly won't let you, tell me the exact screen and I'll do that one thing.
 7. **Switch-over.** Turn STOP to GO at 16:00 today, as soon as the Checker has passed the first real send. Pause old Maddie's and old Penny's sending, and send the fleet message.
 8. **Prove it.** At 17:00, send me a report listing every email sent today, with recipient, subject and message id, and every row still waiting with the reason.
+
+9. **Every platform, one rule.** Anything going to a customer from Muse, ChatGPT or Claude becomes an Outbox row. Muse Mo stops sending direct; rename it.
 
 **Rules that don't change:** no invoices or money moves without my explicit yes; nothing on the sign-off list goes without me; never invent facts; and never send to BGN from Mo (I'm handling Ben).
 

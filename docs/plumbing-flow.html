@@ -86,7 +86,7 @@ td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top
 <div><b>4</b><span>steps to switch it on</span></div>
 </div>
 </div></header>
-<nav class="scroll"><a href="#before">1. Before</a><a href="#now">2. Now</a><a href="#target">3. Target</a><a href="#control">Who controls what</a><a href="#money">Money cycle</a><a href="#penny">One Penny</a><a href="#status">Every piece</a><a href="#gap">Closing the gap</a></nav>
+<nav class="scroll"><a href="#before">1. Before</a><a href="#now">2. Now</a><a href="#target">3. Target</a><a href="#control">Who controls what</a><a href="#platforms">Other platforms</a><a href="#money">Money cycle</a><a href="#penny">One Penny</a><a href="#status">Every piece</a><a href="#gap">Closing the gap</a></nav>
 
 <section class="band" id="before"><div class="wrap">
 <span class="tag t-red">Up to 9 Dec</span>
@@ -126,6 +126,24 @@ td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top
 <ul class="tight"><li>Prices and quotes</li><li>Scope and contracts</li><li>Bad news to a customer</li><li>First contact with someone new</li><li>First delivery or demo</li><li>A new meeting or site visit that takes your time</li><li>Any money moving, and any HMRC or Companies House filing</li></ul></div>
 <div><h3>Safety catches</h3>
 <ul class="tight"><li><b>STOP switch</b> (Control!B1): one cell halts every send</li><li><b>Alarms</b> flag anything late, stuck or sent outside the system. They caught Penny's 11:16 resend.</li><li><b>Client Records</b> sheet: 12 clients, the one source of facts. 35 gaps flagged; nobody invents a fact.</li><li><b>Rulebook</b>: voice, holding lines, never "Hi James" to a customer</li><li><b>20 send rules</b> in Grok Bot: written, not yet added</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="platforms"><div class="wrap">
+<span class="tag t-amb">Outside Grok Bot</span>
+<h2>Other platforms: Wills, Muse Mo and Manuel all sit outside the controlled route</h2>
+<figure><div class="pane"><svg id="f7" role="img" aria-label="Agents on other platforms: Muse Wills handles personal mail; Muse Mo sent customer email straight from james@; ChatGPT Manuel tests through mo.ellis@, the same mailbox the Sender uses."></svg></div>
+<figcaption>Grok Bot work goes through the Outbox. Three agents on other platforms don't, and only one of those is fine as it stands.</figcaption></figure>
+<div class="cols">
+<div><h3>What each one should do</h3>
+<ul class="tight">
+<li><b>Wills (Muse), your personal life:</b> stays separate. Personal mail never goes through the Outbox. Personal deadlines like Raylo by 17 Dec show up in your 3-a-day update under Home, so they aren't lost.</li>
+<li><b>Mo (Muse):</b> sent two AUKG emails outside the system yesterday. Either retire it, or make it write rows into the Outbox. Rename it either way: two Mos will confuse customers and the bots.</li>
+<li><b>Manuel (ChatGPT), special projects:</b> fine to keep its own connection. It must stop testing through mo.ellis@. Once switched on, that box is watched: a test reply gets logged as a customer reply, a test send trips the alarms, and one slip reaches a real customer. Give Manuel its own test mailbox.</li>
+</ul></div>
+<div><h3>One rule for every platform</h3>
+<p style="margin:0 0 10px">If it goes to a customer, it goes through the Outbox. That covers Grok Bot, Muse, ChatGPT and Claude, and any agent added later.</p>
+<p style="margin:0">Special-project emails from Manuel to a real customer become Outbox rows like everything else. COS gets told about every agent outside Grok Bot, so he can route to them and chase them.</p></div>
 </div>
 </div></section>
 
@@ -295,6 +313,27 @@ draw('f6',1170,330,[
  {a:'yc',b:'pw'},{a:'yd',b:'db'},{a:'pw',b:'led'},{a:'db',b:'led'},
  {a:'led',b:'bk'},{a:'fd',b:'bk'},{a:'bk',b:'adv'},{a:'pw',b:'ob',p:[[380,68],[400,68],[400,20],[812,20],[812,68],[830,68]],lx:606,ly:14,l:'writes rows, never sends'}
 ]);
+
+draw('f7',1170,500,[
+ {id:'g',x:c0,y:30,t:'Grok Bot · COS + desks|Mo Ellis, Penny, Maddie K',k:'new'},
+ {id:'mm',x:c0,y:130,t:'Muse · "Mo"|sent 2 AUKG emails direct',k:'wait'},
+ {id:'cl',x:c0,y:230,t:'Claude|builds, stopgap sender',k:'you'},
+ {id:'wl',x:c0,y:330,t:'Muse · Wills|your personal life',k:'new'},
+ {id:'mn',x:c0,y:430,t:'ChatGPT · Manuel|special projects',k:'new'},
+ {id:'ob',x:c1,y:30,t:'Outbox + Checker|the controlled route',k:'ok'},
+ {id:'sd',x:c2,y:30,t:'Sender|logged, checked',k:'ok'},
+ {id:'jm',x:c2,y:180,t:'james@|your work mailbox',k:'plain'},
+ {id:'pm',x:c2,y:330,t:'Personal mailbox|home and family',k:'plain'},
+ {id:'mo',x:c2,y:430,t:'mo.ellis@|the Sender\'s live box',k:'wait'},
+ {id:'rk',x:c3,y:430,t:'Tests in a live box|alarms fire, risk of slips',k:'bad'},
+ {id:'cu',x:c4,y:105,t:'Customers',k:'ok'},
+ {id:'pc',x:c4,y:330,t:'Personal contacts|kept apart from work',k:'plain'}
+],[
+ {a:'g',b:'ob',k:'ok'},{a:'ob',b:'sd',k:'ok'},{a:'sd',b:'cu',k:'ok'},
+ {a:'mm',b:'jm',k:'bad',l:'skips the Outbox',mx:404},{a:'cl',b:'jm',l:'logged',mx:404},{a:'jm',b:'cu'},
+ {a:'wl',b:'pm'},{a:'pm',b:'pc'},
+ {a:'mn',b:'mo',k:'bad dash',l:'test emails'},{a:'mo',b:'rk',k:'bad'}
+]);
 const S=[
  ['Outbox sheet','One row per customer email, full record','ok','Working','—'],
  ['Client Records sheet','The one source of facts for 12 clients','wait','Working, 35 gaps','COS fills gaps'],
@@ -315,6 +354,9 @@ const S=[
  ['Dashboard on Cloudflare','Your view of the books, behind 2FA','bad','Not started','After the Ledger switch-on'],
  ['Vault values','Three values that let Penny into Ledger','bad','Not created','After the Ledger switch-on'],
  ['Old Maddie and old Penny','The old way of sending','wait','Still sending','Paused at switch-over'],
+ ['Wills (Muse)','Your personal life, its own mailbox','ok','Separate, fine','Home deadlines into your update'],
+ ['Mo (Muse)','A second Mo sending from james@','bad','Sends outside','Retire or route via Outbox; rename'],
+ ['Manuel (ChatGPT)','Special projects, own connection','wait','Tests through mo.ellis@','Own test mailbox'],
  ['Stopgap','Claude sends from james@ and logs it','ok','Running','Ends at switch-over']
 ];
 document.getElementById('st').innerHTML=S.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td><span class="pill p-${r[2]}">${esc(r[3])}</span></td><td>${esc(r[4])}</td></tr>`).join('');
