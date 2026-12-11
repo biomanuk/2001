@@ -8,17 +8,40 @@ import { london } from './rules';
 const STAGES = ['lead', 'good_to_test', 'tester', 'live', 'finished', 'our_project', 'closed'];
 const stageName = (s: string) => ({ lead: 'Leads', good_to_test: 'Good to test', tester: 'Testers', live: 'Live', finished: 'Finished', our_project: 'Our projects', closed: 'Closed' }[s] ?? s);
 
+const WHY: Record<string, string> = { price: 'Mentions a price', scope: 'Touches scope or terms', bad_news: 'Bad news or a delay', first_contact: 'First contact', meeting: 'New meeting or demo', money_move: 'Money or a filing', promise: 'Promises a date', 'bad news': 'Jev: bad news', 'may be for the wrong customer': 'Jev: wrong customer?', 'not ready to send': 'Jev: not ready' };
 function goCard(m: any) {
   const why: string[] = JSON.parse(m.oneway || '[]');
-  const blocked: string[] = JSON.parse(m.blocked || '[]');
   const to = JSON.parse(m.to_addrs).join(', ');
-  return `<div class="card" id="${m.id}"><div class="row"><b>${esc(m.name)}</b><span class="mut">${esc(m.kind)} · from ${esc(m.from_desk)} · to ${esc(to)}</span><span class="sp"></span>
-${m.confidence != null ? `<span class="pill">Jev ${Number(m.confidence).toFixed(2)}</span>` : '<span class="pill p-rd">no Jev</span>'}${m.status === 'failed' ? `<span class="pill p-rd">send failed</span>` : ''}</div>
-<div>${why.map((w) => `<span class="pill p-or">${esc(w)}</span>`).join('')}${blocked.map((w) => `<span class="pill p-rd">${esc(w)}</span>`).join('')}</div>
-<div style="margin-top:6px"><b>${esc(m.subject)}</b></div>
-${form('/act/decide', `${hidden('id', m.id)}<textarea name="body">${esc(m.body)}</textarea>
-<div class="row" style="margin-top:8px"><button class="go" name="answer" value="go">GO</button><button class="no" name="answer" value="no">No</button>
-<span class="mut">Edit the words, then GO, to send your version. ${m.reminders ? `Reminded ${m.reminders}×.` : ''}</span></div>`)}</div>`;
+  const c = m.confidence;
+  return `<div class="card go-card" id="${m.id}"><div class="row"><b>${esc(m.name)}</b><span class="mut">${esc(m.kind)} from ${esc(m.from_desk)} to ${esc(to)}</span></div>
+<div class="subj">${esc(m.subject)}</div>
+<div class="why">${why.length ? why.map((w) => `<span class="chip c-cl">${esc(WHY[w] ?? w)}</span>`).join('') : '<span class="chip">Earning trust</span>'}
+${c != null ? `<span class="chip ${c >= 0.9 ? 'c-ok' : ''}">Jev ${Math.round(c * 100)}% sure</span>` : '<span class="chip c-rd">No Jev check</span>'}${m.status === 'failed' ? `<span class="chip c-rd">Send failed: ${esc(m.error ?? '')}</span>` : ''}</div>
+${form('/act/decide', `${hidden('id', m.id)}<label for="b${m.id}" class="mut" style="font-weight:600">The email. Change anything, then GO sends your version.</label><textarea id="b${m.id}" name="body">${esc(m.body)}</textarea>
+<div class="row" style="margin-top:10px"><button class="go" name="answer" value="go">GO</button><button class="no" name="answer" value="no">Don't send</button><span class="sp"></span>${m.reminders ? `<span class="mut">Reminded ${m.reminders} times</span>` : ''}</div>`)}</div>`;
+}
+
+function segments(paid: number, target: number) {
+  const per = (target || 5000) / 10;
+  return `<div class="segs" role="img" aria-label="${gbp(paid)} of ${gbp(target)}">${Array.from({ length: 10 }, (_, i) => {
+    const fill = Math.max(0, Math.min(1, (paid - i * per) / per));
+    return fill >= 1 ? `<span class="full" style="animation-delay:${i * 45}ms"></span>` : fill > 0 ? `<span class="part" style="--p:${Math.round(fill * 100)}%"></span>` : '<span></span>';
+  }).join('')}</div>`;
+}
+
+
+const qRow = (i: any) => `<a href="${esc(i.href)}"><div class="t"><b>${esc(i.title)}</b><span class="mut">${esc(i.detail)}</span></div><span class="v">${gbp(i.value)}</span></a>`;
+const askCard = (a: any) => `<div class="card" id="ask${a.id}"><div class="row"><span class="pill">${esc(a.kind.replace('_', ' '))}</span>${a.name ? `<a href="/r/${esc(a.record_id)}" class="mut">${esc(a.name)}</a>` : ''}<span class="sp"></span>${a.value_gbp ? `<b>${gbp(a.value_gbp)}</b>` : ''}</div>
+<div style="margin:8px 0 10px">${esc(a.question)}</div>${form('/act/ask', `${hidden('id', a.id)}<div class="row"><input name="answer" placeholder="Your answer, if any" style="flex:1" aria-label="Answer"><button class="go">Done</button></div>`)}</div>`;
+function askBlock(asks: any[]) {
+  if (!asks.length) return '<div class="empty">No questions. Jev and the rules are happy.</div>';
+  const contact = asks.filter((a) => a.kind === 'missing_contact');
+  const rest = asks.filter((a) => a.kind !== 'missing_contact');
+  const top = rest.slice(0, 3), more = rest.slice(3);
+  let h = top.map(askCard).join('');
+  if (contact.length) h += `<details class="card group"><summary><b>${contact.length} records have no email on file</b><span class="mut">Add one so the sweep can keep them warm</span></summary><div class="list">${contact.map((a) => `<a href="/r/${esc(a.record_id)}"><div class="t"><b>${esc(a.name ?? '')}</b><span class="mut">Add a contact</span></div><span class="v">${a.value_gbp ? gbp(a.value_gbp) : ''}</span></a>`).join('')}</div></details>`;
+  if (more.length) h += `<details class="more-list"><summary>${more.length} more questions</summary>${more.map(askCard).join('')}</details>`;
+  return h;
 }
 
 export async function today(env: Env, flash?: string) {
@@ -34,28 +57,29 @@ export async function today(env: Env, flash?: string) {
   const live = (await setting(env, 'mail_live')) === '1';
   const jevOn = !!(await one(env, "SELECT name FROM secrets WHERE name='TYPESAFE_API_KEY'")) || !!env.TYPESAFE_API_KEY;
 
+  const left = Math.max(0, c.target - c.paid);
   const body = `
-<div class="card"><div class="row"><b>${gbp(c.paid)}</b><span class="mut">paid in this month, of ${gbp(c.target)}</span><span class="sp"></span><span class="mut">${gbp(c.open)} open · ${gbp(c.recurring)}/mo live</span></div>
-<div class="bar"><i style="width:${pct}%"></i></div>
-<div class="row mut">Sent today ${sentToday} · Waiting on you ${waiting.length} · On autopilot: ${auto.length ? auto.map((a) => esc(a.kind)).join(', ') : 'nothing yet'}
-<span class="sp"></span>${live ? '<span class="pill p-ok">mail live</span>' : '<span class="pill p-or">mail dry run</span>'}${jevOn ? '<span class="pill p-ok">Jev on</span>' : '<a class="pill p-rd" href="/keys">Jev key missing</a>'}</div></div>
+<section class="month"><div><span class="big">${gbp(c.paid)}</span><span class="of">of ${gbp(c.target)} this month</span></div>
+${segments(c.paid, c.target)}
+<div class="facts"><span><b>${gbp(left)}</b> to go</span><span><b>${gbp(c.open)}</b> invoiced, unpaid</span><span><b>${gbp(c.recurring)}</b> a month from live customers</span></div>
+<div class="facts" style="margin-top:8px"><span><b>${sentToday}</b> sent today</span><span><b>${waiting.length}</b> waiting on you</span><span>Autopilot: <b>${auto.length ? auto.map((a) => esc(a.kind)).join(', ') : 'nothing yet'}</b></span>
+${live ? '<span class="pill p-ok">Mail on</span>' : '<a class="pill p-or" href="/keys">Mail in dry run</a>'}${jevOn ? '<span class="pill p-ok">Jev on</span>' : '<a class="pill p-rd" href="/keys">Add Jev key</a>'}</div></section>
 
-${next ? `<div class="card next"><div class="k">NEXT · ${gbp(next.value)} AT STAKE</div><h1>${esc(next.title)}</h1><div class="mut">${esc(next.detail)}</div>
-<p><a class="btn pri" href="${esc(next.href)}">Do it</a></p></div>` : `<div class="card next"><div class="k">NEXT</div><h1>Nothing waiting. Go and sell.</h1></div>`}
+${next ? `<section class="next"><div class="lab">Next, with ${gbp(next.value)} at stake</div><h1>${esc(next.title)}</h1><div class="mut">${esc(next.detail)}</div>
+<p style="margin:14px 0 0"><a class="btn" href="${esc(next.href)}">Open it</a></p></section>` : `<section class="next"><div class="lab">Next</div><h1>Nothing waiting. Go and sell.</h1></section>`}
 
-<h2>Needs your GO (${waiting.length})</h2>
-${waiting.length ? waiting.map(goCard).join('') : '<p class="mut">Nothing to approve.</p>'}
+<h2 id="go">Your GO <small>${waiting.length ? `${waiting.length} waiting` : 'all clear'}</small></h2>
+${waiting.length ? waiting.map(goCard).join('') : '<div class="empty">Nothing to approve. Earned kinds are sending on their own.</div>'}
 
-<h2>Hunt list: today's 5</h2>
-${hunts.length ? hunts.map((h) => `<div class="card row"><div class="sp"><a href="/r/${esc(h.record_id)}"><b>${esc(h.name)}</b></a> <span class="mut">${esc(h.reason)} · ${gbp(h.value_gbp)}</span></div>
-${h.done ? '<span class="pill p-ok">done</span>' : form('/act/hunt-done', `${hidden('id', h.id)}<button>Done</button>`)}</div>`).join('') : `<p class="mut">Built at 08:30 on weekdays. ${form('/act/hunt-build', '<button>Build it now</button>')}</p>`}
+<h2>Today's five calls <small>ranked by money</small></h2>
+${hunts.length ? `<div class="list">${hunts.map((h) => `<div><div class="t"><a href="/r/${esc(h.record_id)}"><b>${esc(h.name)}</b></a><span class="mut">${esc(h.reason)}</span></div><span class="v">${gbp(h.value_gbp)}</span>
+${h.done ? '<span class="pill p-ok">Done</span>' : form('/act/hunt-done', `${hidden('id', h.id)}<button>Done</button>`)}</div>`).join('')}</div>` : `<div class="empty">The list builds at 08:30 on weekdays. ${form('/act/hunt-build', '<button style="margin-top:10px">Build today\'s list now</button>')}</div>`}
 
-<h2>Questions for you (${asks.length})</h2>
-${asks.map((a) => `<div class="card" id="ask${a.id}"><div class="row"><span class="pill">${esc(a.kind)}</span>${a.name ? `<a href="/r/${esc(a.record_id)}" class="mut">${esc(a.name)}</a>` : ''}<span class="sp"></span>${a.value_gbp ? `<span class="mut">${gbp(a.value_gbp)}</span>` : ''}</div>
-<div style="margin:6px 0">${esc(a.question)}</div>${form('/act/ask', `${hidden('id', a.id)}<div class="row"><input name="answer" placeholder="Answer (optional)" style="flex:1"><button class="go">Done</button></div>`)}</div>`).join('') || '<p class="mut">None.</p>'}
+<h2>Questions for you <small>${asks.length || 'none'}</small></h2>
+${askBlock(asks)}
 
-<h2>Everything, ranked by cash</h2>
-<table>${q.slice(0, 15).map((i) => `<tr><td><a href="${esc(i.href)}">${esc(i.title)}</a><div class="mut">${esc(i.detail)}</div></td><td>${gbp(i.value)}</td></tr>`).join('')}</table>`;
+<h2>Everything else <small>by money at stake</small></h2>
+${q.length > 1 ? `<div class="list">${q.slice(1, 6).map(qRow).join('')}</div>${q.length > 6 ? `<details class="more-list"><summary>${q.length - 6} more, smaller</summary><div class="list">${q.slice(6, 40).map(qRow).join('')}</div></details>` : ''}` : '<div class="empty">Nothing else.</div>'}`;
   return page('Today', '/', body, flash);
 }
 
@@ -63,7 +87,7 @@ export async function recordList(env: Env, flash?: string) {
   const recs = await all<any>(env, 'SELECT * FROM records ORDER BY name');
   const silent = new Set((await silentRecords(env)).map((s) => s.rec.id));
   const body = `<h1>The record</h1><p class="mut">Every customer, tester, lead and project. One place.</p>
-${STAGES.map((s) => { const rs = recs.filter((r) => r.stage === s); return rs.length ? `<h2>${stageName(s)} (${rs.length})</h2>${rs.map((r) => `<div class="card row"><div class="sp"><a href="/r/${esc(r.id)}"><b>${esc(r.name)}</b></a> ${silent.has(r.id) ? '<span class="pill p-or">quiet</span>' : ''}${r.lead_score != null ? `<span class="pill">score ${r.lead_score}</span>` : ''}<div class="mut">${esc(r.summary)}</div></div>${r.monthly_gbp ? `<b>${gbp(r.monthly_gbp)}/mo</b>` : ''}</div>`).join('')}` : ''; }).join('')}
+${STAGES.map((s) => { const rs = recs.filter((r) => r.stage === s); return rs.length ? `<h2>${stageName(s)} <small>${rs.length}</small></h2>${rs.map((r) => `<div class="card row"><div class="sp"><a href="/r/${esc(r.id)}"><b>${esc(r.name)}</b></a> ${silent.has(r.id) ? '<span class="pill p-or">quiet</span>' : ''}${r.lead_score != null ? `<span class="pill">score ${r.lead_score}</span>` : ''}<div class="mut">${esc(r.summary)}</div></div>${r.monthly_gbp ? `<b>${gbp(r.monthly_gbp)}/mo</b>` : ''}</div>`).join('')}` : ''; }).join('')}
 <h2>Add a lead</h2>${form('/act/lead', `<label>Company</label><input name="company" required><label>Person</label><input name="name"><label>Email</label><input name="email" type="email"><label>What they said</label><textarea name="message"></textarea><p><button class="pri">Add lead</button></p>`, 'card')}`;
   return page('Record', '/record', body, flash);
 }

@@ -1,3 +1,5 @@
+import { createRequire } from 'node:module';
+const require_resolve_pw = () => { try { return createRequire(import.meta.url).resolve('playwright'); } catch { return '/opt/node-tools/node_modules/playwright/index.js'; } };
 // End to end against the real Workers runtime (wrangler dev, local D1), with fake Jev, Claude, Gmail, Telegram.
 import http from 'node:http';
 import { spawn, execSync } from 'node:child_process';
@@ -88,7 +90,7 @@ try {
     assert.match((await post('/setup', { code: 'nope', password: 'correct horse battery' })).text, /wrong/);
     const r = await post('/setup', { code: 'SETUP-1234', password: 'correct horse battery' });
     assert.equal(r.status, 303); assert.ok(cookie.startsWith('cl_s='));
-    assert.match((await get('/')).text, /NEXT/);
+    assert.match((await get('/')).text, /Next/);
   });
   await step('setup code is retired after use; sign-out and sign-in work', async () => {
     const r = await fetch(`${BASE}/setup`, { method: 'POST', body: new URLSearchParams({ code: 'SETUP-1234', password: 'another password 123' }) });
@@ -198,7 +200,7 @@ try {
   await step('morning brief, hunt list and idea verdict', async () => {
     assert.ok(seen.telegram.some((t) => /^Morning: sent \d+, waiting on you \d+/.test(t)));
     const home = (await get('/')).text;
-    assert.match(home, /Hunt list/); assert.match(home, /Harbour Dental/);
+    assert.match(home, /Today&#39;s five calls|Today's five calls/); assert.match(home, /Harbour Dental/);
     assert.match((await get('/ideas')).text, /Jev recommends: <b>keep<\/b>/);
     await post('/act/idea-verdict', { id: '1', verdict: 'kept' });
     assert.match((await get('/ideas')).text, />kept</);
@@ -209,8 +211,23 @@ try {
   });
   await step('Next shows the most cash at stake', async () => {
     const home = (await get('/')).text;
-    assert.match(home, /NEXT · £[\d,]+ AT STAKE/);
+    assert.match(home, /Next, with £[\d,]+ at stake/);
   });
+  if (process.env.SHOTS) {
+    const pw = await import(require_resolve_pw()); const chromium = pw.chromium ?? pw.default.chromium;
+    const b = await chromium.launch();
+    for (const [w, h, tag] of [[390, 844, 'phone'], [1280, 900, 'desk']]) {
+      const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+      await ctx.addCookies([{ name: 'cl_s', value: cookie.split('=')[1], domain: '127.0.0.1', path: '/' }]);
+      const pg = await ctx.newPage();
+      for (const path of ['/', '/record', '/r/its', '/money', '/ideas', '/agents', '/trust', '/keys']) {
+        await pg.goto(BASE + path); await pg.waitForTimeout(400);
+        await pg.screenshot({ path: `${process.env.SHOTS}/${tag}${path.replace(/\//g, '_') || '_'}.png`, fullPage: tag === 'phone' && path === '/' });
+      }
+      await ctx.close();
+    }
+    await b.close();
+  }
 } finally {
   stop();
   rmSync('.dev.vars', { force: true });
@@ -219,3 +236,4 @@ for (const r of results) console.log(r.join('  '));
 const failed = results.filter((r) => r[0] === 'FAIL').length;
 console.log(`\n${results.length - failed} passed, ${failed} failed`);
 if (failed) { console.log(log.slice(-3000)); process.exit(1); }
+process.exit(0);
