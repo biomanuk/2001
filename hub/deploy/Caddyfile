@@ -1,0 +1,4 @@
+# Replace with the Hub's real hostname. Caddy gets the HTTPS certificate itself.
+hub.example.com {
+  reverse_proxy hub-server:8080
+}

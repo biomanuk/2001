@@ -1,0 +1,26 @@
+{
+  "_note": "Stages from COS's project sweep, 10 Dec 2026. People and emails load from the Client Records sheet; James confirms stages.",
+  "records": [
+    { "id": "its", "name": "ITS Fire & Security", "stage": "live", "summary": "Monthly retainer: quotes, chases, Rob's PA, sales engine app", "client_view": true },
+    { "id": "charterhouse", "name": "Charterhouse", "stage": "live", "summary": "AI governance and security retainer, starter projects", "client_view": true },
+    { "id": "scanstrut", "name": "Scanstrut", "stage": "live", "summary": "Marine sales portal demo, governance doc, Sage link", "client_view": true },
+    { "id": "aukg", "name": "AUKG", "stage": "live", "summary": "Quotes and estimating module, CRM replacement", "client_view": true },
+    { "id": "smv", "name": "SMV / Farizon South West", "stage": "live", "summary": "Selling Farizon electric vans: 15 by 31 Dec", "client_view": true },
+    { "id": "block", "name": "BLOCK Workspace", "stage": "tester", "summary": "Free lead-gen trial to fill Birmingham offices" },
+    { "id": "bgn", "name": "BGN", "stage": "tester", "summary": "Free test of Ben's Pip and Eva app" },
+    { "id": "medicine-garden", "name": "Medicine Garden", "stage": "tester", "summary": "Website and shop with owner sign-in and Stripe" },
+    { "id": "silver-fern", "name": "Silver Fern", "stage": "tester", "summary": "Estimates from plans (paused until the quote model is fixed)" },
+    { "id": "sunflower", "name": "Sunflower", "stage": "tester", "summary": "Copy of the ITS app for a small-works firm" },
+    { "id": "cobell", "name": "Cobell", "stage": "tester", "summary": "Lounger design: CAD, drawings, renders" },
+    { "id": "solent", "name": "Solent Medical Skills", "stage": "tester", "summary": "Medical device design. Confidential" },
+    { "id": "esarisk", "name": "ESARisk", "stage": "lead", "summary": "Property ownership search tool; client silent since Nov" },
+    { "id": "spark-motors", "name": "Spark Motors", "stage": "good_to_test", "summary": "Car brand and JV pitch" },
+    { "id": "van-intel", "name": "Van Intel", "stage": "our_project", "summary": "Own lead engine; SMV is customer 1" },
+    { "id": "goldfish-papers", "name": "The Goldfish Papers", "stage": "our_project", "summary": "Substack and LinkedIn series to 12 Jan" },
+    { "id": "orchard", "name": "Orchard and customer channels", "stage": "our_project", "summary": "Clementine's own workspace" },
+    { "id": "quote-framework", "name": "Quote framework", "stage": "our_project", "summary": "Repeatable onboarding for quoting clients" },
+    { "id": "website", "name": "Clementine Labs website", "stage": "our_project", "summary": "Rework around the CAIO service" },
+    { "id": "clementine-phone", "name": "Clementine Phone", "stage": "our_project", "summary": "Own phone system (paused)" },
+    { "id": "client-view", "name": "Clementine Customer View", "stage": "our_project", "summary": "clementineland.app: what each customer sees" }
+  ]
+}

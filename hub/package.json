@@ -1,0 +1,33 @@
+{
+  "name": "clementine-hub",
+  "version": "2.0.0",
+  "description": "Grok Bot 2.0: the Clementine Hub. One record, fixed workflows, one sender.",
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "node --import tsx --test test/*.test.ts",
+    "worker": "tsx src/worker.ts",
+    "server": "tsx src/server.ts",
+    "schedules": "tsx src/cli.ts schedules",
+    "seed": "tsx src/cli.ts seed"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@temporalio/activity": "^1.28.0",
+    "@temporalio/client": "^1.28.0",
+    "@temporalio/common": "^1.28.0",
+    "@temporalio/worker": "^1.28.0",
+    "@temporalio/workflow": "^1.28.0",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "type": "module",
+  "private": true
+}

@@ -1,0 +1,58 @@
+# Clementine Hub on one small cloud server. `docker compose up -d`.
+# Temporal is the open-source server (same source as the zip), self-hosted, free.
+services:
+  postgres:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_USER: hub
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+    volumes: [pgdata:/var/lib/postgresql/data, ./init-db.sql:/docker-entrypoint-initdb.d/init.sql:ro]
+
+  temporal:
+    image: temporalio/auto-setup:1.34.0
+    restart: always
+    depends_on: [postgres]
+    environment:
+      DB: postgres12
+      DB_PORT: 5432
+      POSTGRES_USER: hub
+      POSTGRES_PWD: ${POSTGRES_PASSWORD}
+      POSTGRES_SEEDS: postgres
+
+  temporal-ui:
+    image: temporalio/ui:latest
+    restart: always
+    depends_on: [temporal]
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+    ports: ["127.0.0.1:8233:8080"]   # reach it over Tailscale or an SSH tunnel only
+
+  hub-worker:
+    build: ..
+    command: npx tsx src/worker.ts
+    restart: always
+    depends_on: [temporal]
+    env_file: .env
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+      HUB_DATABASE_URL: postgres://hub:${POSTGRES_PASSWORD}@postgres:5432/hub
+
+  hub-server:
+    build: ..
+    command: npx tsx src/server.ts
+    restart: always
+    depends_on: [temporal]
+    env_file: .env
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+      HUB_DATABASE_URL: postgres://hub:${POSTGRES_PASSWORD}@postgres:5432/hub
+      PORT: 8080
+
+  caddy:
+    image: caddy:2
+    restart: always
+    ports: ["80:80", "443:443"]
+    volumes: [./Caddyfile:/etc/caddy/Caddyfile:ro, caddy:/data]
+
+volumes: { pgdata: {}, caddy: {} }
