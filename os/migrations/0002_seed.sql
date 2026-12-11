@@ -1,0 +1,22 @@
+-- Starting records from COS's 10 Dec sweep. Money figures start at 0: James sets them.
+INSERT OR IGNORE INTO records(id,name,stage,summary,owner_desk,sent_before) VALUES('its','ITS Fire & Security','live','Monthly retainer: quotes, chases, Rob''s PA, sales engine app','mo',1);
+INSERT OR IGNORE INTO records(id,name,stage,summary,owner_desk,sent_before) VALUES('charterhouse','Charterhouse','live','AI governance and security retainer, starter projects','mo',1);
+INSERT OR IGNORE INTO records(id,name,stage,summary,owner_desk,sent_before) VALUES('scanstrut','Scanstrut','live','Marine sales portal demo, governance doc, Sage link','mo',1);
+INSERT OR IGNORE INTO records(id,name,stage,summary,owner_desk,sent_before) VALUES('aukg','AUKG','live','Quotes and estimating module, CRM replacement','mo',1);
+INSERT OR IGNORE INTO records(id,name,stage,summary,owner_desk,sent_before) VALUES('smv','SMV / Farizon South West','live','Selling Farizon electric vans: 15 by 31 Dec','mo',1);
+INSERT OR IGNORE INTO records(id,name,stage,summary,owner_desk,sent_before) VALUES('block','BLOCK Workspace','tester','Free lead-gen trial to fill Birmingham offices','mo',1);
+INSERT OR IGNORE INTO records(id,name,stage,summary,owner_desk,sent_before) VALUES('bgn','BGN','tester','Free test of Ben''s Pip and Eva app','mo',1);
+INSERT OR IGNORE INTO records(id,name,stage,summary,owner_desk,sent_before) VALUES('medicine-garden','Medicine Garden','tester','Website and shop with owner sign-in and Stripe','mo',1);
+INSERT OR IGNORE INTO records(id,name,stage,summary,owner_desk,sent_before) VALUES('silver-fern','Silver Fern','tester','Estimates from plans (paused until the quote model is fixed)','mo',1);
+INSERT OR IGNORE INTO records(id,name,stage,summary,owner_desk,sent_before) VALUES('sunflower','Sunflower','tester','Copy of the ITS app for a small-works firm','mo',1);
+INSERT OR IGNORE INTO records(id,name,stage,summary,owner_desk,sent_before) VALUES('cobell','Cobell','tester','Lounger design: CAD, drawings, renders','mo',1);
+INSERT OR IGNORE INTO records(id,name,stage,summary,owner_desk,sent_before) VALUES('solent','Solent Medical Skills','tester','Medical device design. Confidential','mo',1);
+INSERT OR IGNORE INTO records(id,name,stage,summary,owner_desk,sent_before) VALUES('esarisk','ESARisk','lead','Property ownership search tool; client silent since Nov','maddie',0);
+INSERT OR IGNORE INTO records(id,name,stage,summary,owner_desk,sent_before) VALUES('spark-motors','Spark Motors','good_to_test','Car brand and JV pitch','maddie',0);
+INSERT OR IGNORE INTO records(id,name,stage,summary,owner_desk,sent_before) VALUES('van-intel','Van Intel','our_project','Own lead engine; SMV is customer 1','mo',0);
+INSERT OR IGNORE INTO records(id,name,stage,summary,owner_desk,sent_before) VALUES('goldfish-papers','The Goldfish Papers','our_project','Substack and LinkedIn series to 12 Jan','mo',0);
+INSERT OR IGNORE INTO records(id,name,stage,summary,owner_desk,sent_before) VALUES('orchard','Orchard and customer channels','our_project','Clementine''s own workspace','mo',0);
+INSERT OR IGNORE INTO records(id,name,stage,summary,owner_desk,sent_before) VALUES('quote-framework','Quote framework','our_project','Repeatable onboarding for quoting clients','mo',0);
+INSERT OR IGNORE INTO records(id,name,stage,summary,owner_desk,sent_before) VALUES('website','Clementine Labs website','our_project','Rework around the CAIO service','mo',0);
+INSERT OR IGNORE INTO records(id,name,stage,summary,owner_desk,sent_before) VALUES('clementine-phone','Clementine Phone','our_project','Own phone system (paused)','mo',0);
+INSERT OR IGNORE INTO records(id,name,stage,summary,owner_desk,sent_before) VALUES('client-view','Clementine Customer View','our_project','clementineland.app: what each customer sees','mo',0);

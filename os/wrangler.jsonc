@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "clementine-os",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "clementine-os", "database_id": "fb7e8df1-fd3b-4946-96a4-3ac8fd59bde8", "migrations_dir": "migrations" }
+  ]
+  // Secrets (set at deploy, never in this file): MASTER_KEY, SETUP_CODE.
+  // Everything else (Jev, Claude, Telegram, Gmail) is pasted on the Keys page.
+}
