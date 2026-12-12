@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four blueprints: Grok Bot, Grok Bot 2.0, Clementine OS, Orchard</title>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6f8,#0d1117);--card:light-dark(#fff,#161b22);--ink:light-dark(#14181f,#e6edf3);--mut:light-dark(#5b6470,#9aa5b1);
+--line:light-dark(#d5dae0,#30363d);
+--ok:light-dark(#1f7a47,#4fcf88);--okt:light-dark(#e6f4ec,#12261b);
+--wait:light-dark(#a86400,#ffb547);--waitt:light-dark(#fff3dd,#2b2110);
+--bad:light-dark(#b8283a,#ff7a86);--badt:light-dark(#fbe9eb,#2e161a);
+--you:light-dark(#2f55c9,#86a6ff);--yout:light-dark(#e8eeff,#161d33)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,section{max-width:1180px;margin:0 auto;padding:28px 20px}
+h1{font-size:clamp(26px,3.6vw,40px);line-height:1.1;margin:0 0 10px}
+h2{font-size:clamp(21px,2.4vw,28px);margin:0 0 6px}
+p{max-width:75ch;margin:6px 0}
+.mut{color:var(--mut)}
+nav{display:flex;gap:16px;flex-wrap:wrap;font-weight:600;margin-top:14px}
+nav a{color:var(--you)}
+section{border-top:1px solid var(--line)}
+figure{margin:16px 0 0}
+.pane{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.pane svg{display:block;width:100%;min-width:960px;height:auto}
+figcaption{color:var(--mut);font-size:15px;margin-top:10px;max-width:85ch}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin-top:12px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1.5px solid}
+ul{max-width:80ch;padding-left:20px}li{margin:4px 0}
+svg text{fill:var(--ink);font:13px system-ui,sans-serif}
+svg .s{font-size:11.5px;fill:var(--mut)}
+svg .h{font-weight:650}
+svg .lab{font-size:11.5px;fill:var(--mut)}
+svg .zone{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:6 5}
+svg .zt{font-size:12px;font-weight:650;fill:var(--mut)}
+svg .b rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+svg .ok rect{fill:var(--okt);stroke:var(--ok)}
+svg .wait rect{fill:var(--waitt);stroke:var(--wait)}
+svg .bad rect{fill:var(--badt);stroke:var(--bad)}
+svg .you rect{fill:var(--yout);stroke:var(--you)}
+svg .e{fill:none;stroke:var(--mut);stroke-width:1.6}
+svg .e.bad{stroke:var(--bad);stroke-dasharray:6 5}
+svg .e.ok{stroke:var(--ok)}
+svg .e.you{stroke:var(--you)}
+svg .x{stroke:var(--bad);stroke-width:2.5}
+</style>
+</head>
+<body>
+<header>
+<h1>Four blueprints, kept separate</h1>
+<p class="mut">How the work actually flows in each set-up, drawn from the docs and builds in the repos up to 12 Dec. Green is running, amber is waiting or switched off, red is broken or missing, blue is you.</p>
+<div class="key"><span><i style="background:var(--okt);border-color:var(--ok)"></i>Running</span><span><i style="background:var(--waitt);border-color:var(--wait)"></i>Waiting or switched off</span><span><i style="background:var(--badt);border-color:var(--bad)"></i>Broken or missing</span><span><i style="background:var(--yout);border-color:var(--you)"></i>You</span></div>
+<nav><a href="#b1">1. Grok Bot, before</a><a href="#b2">2. Grok Bot 2.0</a><a href="#b3">3. Clementine OS (what I built)</a><a href="#b4">4. Orchard and the other builds</a></nav>
+</header>
+
+<!-- 1 -->
+<section id="b1">
+<h2>1. Grok Bot, before (up to 9 Dec)</h2>
+<p>One PA bot did everything and then waited for you. It ran on memory and your typed GO.</p>
+<figure>
+<div class="pane"><svg viewBox="0 0 1000 470" role="img" aria-label="Grok Bot before: email and your dictation go to old Maddie, who drafts and waits for a typed GO code before sending; other bots sometimes sent on their own.">
+<defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g style="color:var(--mut)">
+<text class="zt" x="20" y="28">COMING IN</text>
+<g class="b"><rect x="20" y="40" width="190" height="62" rx="8"/><text class="h" x="34" y="66">Client emails</text><text class="s" x="34" y="86">james@, mo@, maddie@, penny@</text></g>
+<g class="you"><rect x="20" y="130" width="190" height="62" rx="8"/><text class="h" x="34" y="156">You</text><text class="s" x="34" y="176">dictate to Maddie in chat</text></g>
+
+<text class="zt" x="300" y="28">INSIDE GROK BOT (about 70 bot profiles)</text>
+<rect class="zone" x="290" y="38" width="440" height="300" rx="12"/>
+<g class="wait"><rect x="320" y="60" width="200" height="74" rx="8"/><text class="h" x="334" y="86">Old Maddie (PA)</text><text class="s" x="334" y="106">drafts every email</text><text class="s" x="334" y="122">52 of 70 profiles route via her</text></g>
+<g class="bad"><rect x="320" y="170" width="200" height="74" rx="8"/><text class="h" x="334" y="196">Waits for your GO</text><text class="s" x="334" y="216">typed code, e.g. MM-881</text><text class="s" x="334" y="232">in her own chat, no deadline</text></g>
+<g class="wait"><rect x="545" y="60" width="165" height="62" rx="8"/><text class="h" x="559" y="86">Old Penny</text><text class="s" x="559" y="106">own invoice files</text></g>
+<g class="bad"><rect x="545" y="150" width="165" height="74" rx="8"/><text class="h" x="559" y="176">Other bots</text><text class="s" x="559" y="196">sometimes sent alone</text><text class="s" x="559" y="212">no check, no record</text></g>
+<g class="b"><rect x="320" y="270" width="390" height="52" rx="8"/><text class="h" x="334" y="292">Chat history = the only memory</text><text class="s" x="334" y="310">chat moves on, the email is forgotten</text></g>
+
+<text class="zt" x="790" y="28">GOING OUT</text>
+<g class="ok"><rect x="790" y="60" width="190" height="62" rx="8"/><text class="h" x="804" y="86">Gmail send</text><text class="s" x="804" y="106">from whichever mailbox</text></g>
+<g class="b"><rect x="790" y="170" width="190" height="62" rx="8"/><text class="h" x="804" y="196">Customers</text><text class="s" x="804" y="216">get it late, or never</text></g>
+
+<text class="zt" x="20" y="370">OUTSIDE GROK BOT</text>
+<g class="b"><rect x="20" y="382" width="160" height="56" rx="8"/><text class="h" x="34" y="406">Wills (Muse)</text><text class="s" x="34" y="424">personal life</text></g>
+<g class="b"><rect x="195" y="382" width="160" height="56" rx="8"/><text class="h" x="209" y="406">Mo (Muse)</text><text class="s" x="209" y="424">could send alone</text></g>
+<g class="b"><rect x="370" y="382" width="190" height="56" rx="8"/><text class="h" x="384" y="406">Manuel (ChatGPT)</text><text class="s" x="384" y="424">special projects</text></g>
+<g class="ok"><rect x="790" y="382" width="190" height="56" rx="8"/><text class="h" x="804" y="406">Julie at ITS</text><text class="s" x="804" y="424">separate, runs for Rob</text></g>
+</g>
+<path class="e" d="M210 71 H300 V97 H320" marker-end="url(#a1)" style="color:var(--mut)"/>
+<path class="e you" d="M210 161 H290 V110 H320" marker-end="url(#a1)" style="color:var(--you)"/>
+<text class="lab" x="226" y="150">"do this"</text>
+<path class="e" d="M420 134 V170" marker-end="url(#a1)" style="color:var(--mut)"/>
+<path class="e bad" d="M520 232 H750 V110 H790" marker-end="url(#a1)" style="color:var(--bad)"/>
+<text class="lab" x="612" y="258">only if you typed the GO</text>
+<path class="e bad" d="M710 187 H768 V91 H790" marker-end="url(#a1)" style="color:var(--bad)"/>
+<path class="e" d="M885 122 V170" marker-end="url(#a1)" style="color:var(--mut)"/>
+</svg></div>
+<figcaption>Every customer email stopped at one gate: your typed GO in one bot's chat. Miss it, and the email sat there. Nothing chased, and the only memory was the chat itself.</figcaption>
+</figure>
+</section>
+
+<!-- 2 -->
+<section id="b2">
+<h2>2. Grok Bot 2.0 (built 10 Dec, state on 11 Dec)</h2>
+<p>New plumbing built next to the old. It had the right shape, but it was switched off, and your yes never reached it.</p>
+<figure>
+<div class="pane"><svg viewBox="0 0 1000 560" role="img" aria-label="Grok Bot 2.0: writers add rows to an Outbox sheet, a Checker checks, only the Sender sends; but STOP was on, writers paused, your yes in Claude or COS was not recorded, and the old Maddie queue still ran alongside.">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="zt" x="20" y="28">WRITERS (write rows, cannot send)</text>
+<g class="wait"><rect x="20" y="40" width="170" height="54" rx="8"/><text class="h" x="34" y="62">Mo Ellis</text><text class="s" x="34" y="80">operations · paused</text></g>
+<g class="wait"><rect x="20" y="104" width="170" height="54" rx="8"/><text class="h" x="34" y="126">Maddie Keyes</text><text class="s" x="34" y="144">PA · paused</text></g>
+<g class="wait"><rect x="20" y="168" width="170" height="54" rx="8"/><text class="h" x="34" y="190">Penny Worth</text><text class="s" x="34" y="208">accounts · paused</text></g>
+
+<text class="zt" x="250" y="28">THE PIPE (one Outbox sheet, statuses only move forward)</text>
+<g class="b"><rect x="250" y="70" width="120" height="54" rx="8"/><text class="h" x="264" y="94">DRAFTED</text><text class="s" x="264" y="112">Outbox row</text></g>
+<g class="wait"><rect x="400" y="70" width="120" height="54" rx="8"/><text class="h" x="414" y="94">Checker</text><text class="s" x="414" y="112">vs client record</text></g>
+<g class="wait"><rect x="550" y="70" width="150" height="54" rx="8"/><text class="h" x="564" y="94">WAITING FOR</text><text class="s" x="564" y="112">JAMES (sign-off list)</text></g>
+<g class="wait"><rect x="730" y="70" width="110" height="54" rx="8"/><text class="h" x="744" y="94">APPROVED</text></g>
+<g class="bad"><rect x="870" y="56" width="115" height="82" rx="8"/><text class="h" x="884" y="80">Sender</text><text class="s" x="884" y="98">only one that</text><text class="s" x="884" y="114">sends · 0 sent</text></g>
+<g class="b"><rect x="400" y="150" width="120" height="44" rx="8"/><text class="h" x="414" y="177">FIX</text></g>
+
+<g class="bad"><rect x="250" y="250" width="200" height="70" rx="8"/><text class="h" x="264" y="274">STOP switch ON</text><text class="s" x="264" y="294">Control!B1 halts every send</text><text class="s" x="264" y="310">20 send rules not added</text></g>
+<g class="ok"><rect x="470" y="250" width="200" height="70" rx="8"/><text class="h" x="484" y="274">Client Records sheet</text><text class="s" x="484" y="294">12 clients, 35 gaps</text><text class="s" x="484" y="310">nobody invents a fact</text></g>
+<g class="ok"><rect x="690" y="250" width="150" height="70" rx="8"/><text class="h" x="704" y="274">Alarms</text><text class="s" x="704" y="294">late, stuck, or sent</text><text class="s" x="704" y="310">outside the Outbox</text></g>
+<g class="b"><rect x="860" y="250" width="125" height="70" rx="8"/><text class="h" x="874" y="274">COS</text><text class="s" x="874" y="294">routes, chases</text><text class="s" x="874" y="310">never writes</text></g>
+
+<g class="you"><rect x="20" y="380" width="200" height="74" rx="8"/><text class="h" x="34" y="404">You say "yes, send"</text><text class="s" x="34" y="424">in Claude, to COS,</text><text class="s" x="34" y="440">or to Maddie</text></g>
+<g class="bad"><rect x="270" y="380" width="200" height="74" rx="8"/><text class="h" x="284" y="404">Not recorded</text><text class="s" x="284" y="424">"James said" column stays</text><text class="s" x="284" y="440">empty · rows marked FIX</text></g>
+<g class="bad"><rect x="520" y="380" width="200" height="74" rx="8"/><text class="h" x="534" y="404">Old Maddie queue</text><text class="s" x="534" y="424">still running, still wants</text><text class="s" x="534" y="440">GO codes (MM-878…)</text></g>
+<g class="wait"><rect x="770" y="380" width="215" height="74" rx="8"/><text class="h" x="784" y="404">Penny Worth → Ledger</text><text class="s" x="784" y="424">not wired: waiting for 3</text><text class="s" x="784" y="440">Vault values</text></g>
+<g class="ok"><rect x="20" y="486" width="300" height="56" rx="8"/><text class="h" x="34" y="510">Only thing moving: Claude stopgap</text><text class="s" x="34" y="528">sending from james@</text></g>
+<g class="bad"><rect x="340" y="486" width="300" height="56" rx="8"/><text class="h" x="354" y="510">11 Dec morning: 21 waiting on you</text><text class="s" x="354" y="528">0 emails sent by the new system</text></g>
+
+<g style="color:var(--mut)">
+<path class="e" d="M190 67 H220 V97 H250" marker-end="url(#a2)"/>
+<path class="e" d="M190 131 H220 V97" />
+<path class="e" d="M190 195 H220 V131"/>
+<path class="e" d="M370 97 H400" marker-end="url(#a2)"/>
+<path class="e" d="M520 97 H550" marker-end="url(#a2)"/>
+<path class="e" d="M460 124 V150" marker-end="url(#a2)"/>
+<path class="e" d="M700 97 H730" marker-end="url(#a2)"/>
+</g>
+<path class="e bad" d="M840 97 H870" marker-end="url(#a2)" style="color:var(--bad)"/>
+<path class="e bad" d="M350 250 V232 H928 V138" style="color:var(--bad)"/>
+<text class="lab" x="700" y="226">blocks the Sender</text>
+<path class="e you" d="M220 417 H270" marker-end="url(#a2)" style="color:var(--you)"/>
+<path class="e bad" d="M460 380 V214 H625 V124" marker-end="url(#a2)" style="color:var(--bad)"/>
+<text class="lab" x="632" y="170">never arrives</text>
+</svg></div>
+<figcaption>Right design: one queue, writers who can't send, a separate checker, one sender. But it was built switched off. STOP was on and the writers were paused. Your yes, wherever you gave it, never reached the "James said" column, and two queues ran side by side. You did more work than before.</figcaption>
+</figure>
+</section>
+
+<!-- 3 -->
+<section id="b3">
+<h2>3. Clementine OS: what I built (live on Cloudflare, 12 Dec)</h2>
+<p>A good engine with nothing feeding it. It decides well, but it can't see your clients.</p>
+<figure>
+<div class="pane"><svg viewBox="0 0 1000 540" role="img" aria-label="Clementine OS: a Cloudflare Worker with one database and a decision engine of rules, Jev and earned trust; but its inputs are manual forms and bot calls nobody makes, Gmail and Granola are not read, and outputs to Gmail and Telegram are not connected.">
+<defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="zt" x="20" y="28">WHAT FEEDS IT</text>
+<g class="bad"><rect x="20" y="40" width="200" height="56" rx="8"/><text class="h" x="34" y="64">Your inboxes</text><text class="s" x="34" y="82">not read at all</text></g>
+<g class="bad"><rect x="20" y="106" width="200" height="56" rx="8"/><text class="h" x="34" y="130">Granola meetings</text><text class="s" x="34" y="148">not read at all</text></g>
+<g class="bad"><rect x="20" y="172" width="200" height="56" rx="8"/><text class="h" x="34" y="196">Maddie and the bots</text><text class="s" x="34" y="214">MCP door exists, not connected</text></g>
+<g class="you"><rect x="20" y="238" width="200" height="56" rx="8"/><text class="h" x="34" y="262">You, in web forms</text><text class="s" x="34" y="280">the only real input today</text></g>
+<g class="ok"><rect x="20" y="304" width="200" height="56" rx="8"/><text class="h" x="34" y="328">Clock: every 15 min</text><text class="s" x="34" y="346">chases, sweeps, briefs</text></g>
+
+<text class="zt" x="290" y="28">CLOUDFLARE WORKER + ONE DATABASE</text>
+<rect class="zone" x="280" y="38" width="440" height="370" rx="12"/>
+<g class="ok"><rect x="300" y="56" width="400" height="60" rx="8"/><text class="h" x="314" y="80">One record</text><text class="s" x="314" y="100">21 clients/leads seeded · invoices · messages · journal</text></g>
+<g class="ok"><rect x="300" y="140" width="120" height="66" rx="8"/><text class="h" x="314" y="166">1. Rules</text><text class="s" x="314" y="186">hard stops</text></g>
+<g class="ok"><rect x="440" y="140" width="120" height="66" rx="8"/><text class="h" x="454" y="166">2. Jev</text><text class="s" x="454" y="186">price, tone, sure?</text></g>
+<g class="ok"><rect x="580" y="140" width="120" height="66" rx="8"/><text class="h" x="594" y="166">3. Trust</text><text class="s" x="594" y="186">earned autopilot</text></g>
+<g class="ok"><rect x="300" y="232" width="190" height="60" rx="8"/><text class="h" x="314" y="256">Ask you (GO list)</text><text class="s" x="314" y="276">one-way doors always</text></g>
+<g class="ok"><rect x="510" y="232" width="190" height="60" rx="8"/><text class="h" x="524" y="256">Send itself</text><text class="s" x="524" y="276">once a type has earned it</text></g>
+<g class="wait"><rect x="300" y="318" width="400" height="70" rx="8"/><text class="h" x="314" y="342">Penny cycle, silence sweep, idea trials, agent checks</text><text class="s" x="314" y="362">all run, but only on what's in the record,</text><text class="s" x="314" y="378">which nobody fills</text></g>
+
+<text class="zt" x="790" y="28">WHAT COMES OUT</text>
+<g class="wait"><rect x="790" y="40" width="190" height="66" rx="8"/><text class="h" x="804" y="64">Gmail send</text><text class="s" x="804" y="84">dry run · inbox keys</text><text class="s" x="804" y="98">not connected</text></g>
+<g class="wait"><rect x="790" y="124" width="190" height="56" rx="8"/><text class="h" x="804" y="148">Telegram briefs</text><text class="s" x="804" y="166">key not added</text></g>
+<g class="you"><rect x="790" y="198" width="190" height="66" rx="8"/><text class="h" x="804" y="222">Today page</text><text class="s" x="804" y="242">mostly empty: it only</text><text class="s" x="804" y="256">knows what was typed</text></g>
+
+<g class="bad"><rect x="20" y="440" width="960" height="80" rx="8"/><text class="h" x="34" y="466">The gap</text><text class="s" x="34" y="488">It answers "should this email go?" well. It doesn't answer "where is each client, who owes what, what's slipping?"</text><text class="s" x="34" y="506">That needs it to read your email and meetings, which it doesn't do. That's why it looks like an empty portal.</text></g>
+
+<g style="color:var(--mut)">
+<path class="e" d="M220 266 H260 V86 H300" marker-end="url(#a3)"/>
+<path class="e ok" d="M220 332 H260" style="color:var(--ok)"/>
+<path class="e" d="M420 173 H440" marker-end="url(#a3)"/>
+<path class="e" d="M560 173 H580" marker-end="url(#a3)"/>
+<path class="e" d="M640 206 V218 H395 V232" marker-end="url(#a3)"/>
+<path class="e" d="M640 206 V232" marker-end="url(#a3)"/>
+<path class="e" d="M700 262 H750 V73 H790" marker-end="url(#a3)"/>
+<path class="e" d="M700 262 H750 V231 H790" marker-end="url(#a3)"/>
+</g>
+<path class="e bad" d="M220 68 H260" style="color:var(--bad)"/><path class="e bad" d="M220 134 H260" style="color:var(--bad)"/><path class="e bad" d="M220 200 H260" style="color:var(--bad)"/>
+<line class="x" x1="232" y1="60" x2="248" y2="76"/><line class="x" x1="248" y1="60" x2="232" y2="76"/>
+<line class="x" x1="232" y1="126" x2="248" y2="142"/><line class="x" x1="248" y1="126" x2="232" y2="142"/>
+<line class="x" x1="232" y1="192" x2="248" y2="208"/><line class="x" x1="248" y1="192" x2="232" y2="208"/>
+</svg></div>
+<figcaption>Clementine OS fixes the part Grok Bot 2.0 got stuck on. Your GO is a tap that always lands, bots can't send, and trust is earned per email type. But only your typed forms reach the record (the red crosses). It never sees an email or a meeting, so it can't carry the continuity.</figcaption>
+</figure>
+</section>
+
+<!-- 4 -->
+<section id="b4">
+<h2>4. Orchard and the other builds</h2>
+<p>Several separate builds, each with its own purpose. None of them talk to each other.</p>
+<figure>
+<div class="pane"><svg viewBox="0 0 1000 520" role="img" aria-label="Orchard and other builds as separate islands: Process Lantern and the Centre agent layer, Ledger, ITS Julie, the Cloudflare worker estate, the Hub and router prototypes, and Clementine OS, with no connections between them.">
+<text class="zt" x="20" y="28">PLUGIN ORCHARD (repo plugin-orchard)</text>
+<rect class="zone" x="10" y="38" width="470" height="230" rx="12"/>
+<g class="ok"><rect x="30" y="56" width="210" height="84" rx="8"/><text class="h" x="44" y="80">Process Lantern</text><text class="s" x="44" y="100">macOS monitor for Codex runs</text><text class="s" x="44" y="116">built + independently verified</text><text class="s" x="44" y="132">stop a process tree</text></g>
+<g class="wait"><rect x="255" y="56" width="210" height="84" rx="8"/><text class="h" x="269" y="80">Commercial launch</text><text class="s" x="269" y="100">Centre state: launch blocked</text><text class="s" x="269" y="116">72% · no paying customer</text><text class="s" x="269" y="132">end to end yet</text></g>
+<g class="ok"><rect x="30" y="156" width="435" height="96" rx="8"/><text class="h" x="44" y="180">Clementine Centre agent layer + honesty ladder</text><text class="s" x="44" y="200">Built → Verified → Connected → Live</text><text class="s" x="44" y="218">agent runs report states: QUEUED, RUNNING, EXITED_0, FAILED, STOPPED</text><text class="s" x="44" y="236">(Clementine OS copied these states, but isn't connected to it)</text></g>
+
+<text class="zt" x="520" y="28">CLOUDFLARE ESTATE (about 30 Workers)</text>
+<rect class="zone" x="510" y="38" width="480" height="230" rx="12"/>
+<g class="b"><rect x="530" y="56" width="140" height="56" rx="8"/><text class="h" x="544" y="80">orchard-runner</text><text class="s" x="544" y="98">Worker</text></g>
+<g class="b"><rect x="685" y="56" width="140" height="56" rx="8"/><text class="h" x="699" y="80">clementine-cloud</text><text class="s" x="699" y="98">Worker</text></g>
+<g class="b"><rect x="840" y="56" width="135" height="56" rx="8"/><text class="h" x="854" y="80">clementine-view</text><text class="s" x="854" y="98">Worker</text></g>
+<g class="ok"><rect x="530" y="128" width="215" height="70" rx="8"/><text class="h" x="544" y="152">Ledger (Jots)</text><text class="s" x="544" y="172">invoice walk, mark sent/</text><text class="s" x="544" y="188">chased/paid · Penny not wired</text></g>
+<g class="ok"><rect x="760" y="128" width="215" height="70" rx="8"/><text class="h" x="774" y="152">clementineland.app</text><text class="s" x="774" y="172">sign-in links, client views,</text><text class="s" x="774" y="188">Scanstrut sites</text></g>
+<g class="b"><rect x="530" y="210" width="445" height="44" rx="8"/><text class="h" x="544" y="237">…plus about 25 more Workers, purpose not mapped here</text></g>
+
+<text class="zt" x="20" y="300">RUNNING FOR A CLIENT</text>
+<g class="ok"><rect x="20" y="312" width="300" height="92" rx="8"/><text class="h" x="34" y="336">Julie at ITS (its.clementine.space)</text><text class="s" x="34" y="356">PA to Rob Day: 3 briefs a day → 1 at 5pm,</text><text class="s" x="34" y="372">chases sent, yes/no questions,</text><text class="s" x="34" y="388">tracks 21 jobs by status. This works.</text></g>
+
+<text class="zt" x="350" y="300">IN THE 2001 REPO</text>
+<g class="wait"><rect x="350" y="312" width="200" height="92" rx="8"/><text class="h" x="364" y="336">hub/</text><text class="s" x="364" y="356">Temporal version of 2.0,</text><text class="s" x="364" y="372">28 tests pass,</text><text class="s" x="364" y="388">never deployed</text></g>
+<g class="bad"><rect x="565" y="312" width="200" height="92" rx="8"/><text class="h" x="579" y="336">router/</text><text class="s" x="579" y="356">brain router Worker,</text><text class="s" x="579" y="372">tests failing,</text><text class="s" x="579" y="388">never deployed</text></g>
+<g class="ok"><rect x="780" y="312" width="200" height="92" rx="8"/><text class="h" x="794" y="336">os/ Clementine OS</text><text class="s" x="794" y="356">live on Cloudflare,</text><text class="s" x="794" y="372">see blueprint 3</text></g>
+
+<g class="bad"><rect x="20" y="430" width="960" height="70" rx="8"/><text class="h" x="34" y="456">What's missing across all of it</text><text class="s" x="34" y="476">No shared record and no wiring between islands. Julie at ITS is the nearest thing to what you want: she reads the work, tracks each job,</text><text class="s" x="34" y="492">and asks yes/no questions. She runs for Rob's business, not yours.</text></g>
+</svg></div>
+<figcaption>These are separate islands. The two that already do continuity are Julie at ITS (jobs tracked by status, chases, one-line questions) and Ledger (the money). Clementine OS has the decision engine. None of them are wired together.</figcaption>
+</figure>
+<ul>
+<li>I haven't mapped the purpose of the other ~25 Cloudflare Workers. They're listed, but I didn't open them.</li>
+<li>The Grok Bot details come from the briefs and diagrams written on 10 and 11 Dec. I haven't seen inside Grok Bot itself.</li>
+</ul>
+</section>
+</body>
+</html>
