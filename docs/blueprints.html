@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Four blueprints: Grok Bot, Grok Bot 2.0, Clementine OS, Orchard</title>
+<title>Five blueprints: Grok Bot, Grok Bot 2.0, Clementine OS, Orchard, Gemini's plan</title>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f4f6f8,#0d1117);--card:light-dark(#fff,#161b22);--ink:light-dark(#14181f,#e6edf3);--mut:light-dark(#5b6470,#9aa5b1);
@@ -45,14 +45,15 @@ svg .e.bad{stroke:var(--bad);stroke-dasharray:6 5}
 svg .e.ok{stroke:var(--ok)}
 svg .e.you{stroke:var(--you)}
 svg .x{stroke:var(--bad);stroke-width:2.5}
+svg .new rect{fill:var(--okt);stroke:var(--ok);stroke-dasharray:6 4}
 </style>
 </head>
 <body>
 <header>
-<h1>Four blueprints, kept separate</h1>
+<h1>Five blueprints, kept separate</h1>
 <p class="mut">How the work actually flows in each set-up, drawn from the docs and builds in the repos up to 12 Dec. Green is running, amber is waiting or switched off, red is broken or missing, blue is you.</p>
-<div class="key"><span><i style="background:var(--okt);border-color:var(--ok)"></i>Running</span><span><i style="background:var(--waitt);border-color:var(--wait)"></i>Waiting or switched off</span><span><i style="background:var(--badt);border-color:var(--bad)"></i>Broken or missing</span><span><i style="background:var(--yout);border-color:var(--you)"></i>You</span></div>
-<nav><a href="#b1">1. Grok Bot, before</a><a href="#b2">2. Grok Bot 2.0</a><a href="#b3">3. Clementine OS (what I built)</a><a href="#b4">4. Orchard and the other builds</a></nav>
+<div class="key"><span><i style="background:var(--okt);border-color:var(--ok)"></i>Running</span><span><i style="background:var(--waitt);border-color:var(--wait)"></i>Waiting or switched off</span><span><i style="background:var(--badt);border-color:var(--bad)"></i>Broken or missing</span><span><i style="background:var(--yout);border-color:var(--you)"></i>You</span><span><i style="background:var(--okt);border-color:var(--ok);border-style:dashed"></i>To be wired (plan)</span></div>
+<nav><a href="#b1">1. Grok Bot, before</a><a href="#b2">2. Grok Bot 2.0</a><a href="#b3">3. Clementine OS (what I built)</a><a href="#b4">4. Orchard and the other builds</a><a href="#b5">5. Gemini's plan</a></nav>
 </header>
 
 <!-- 1 -->
@@ -237,6 +238,77 @@ svg .x{stroke:var(--bad);stroke-width:2.5}
 <li>I haven't mapped the purpose of the other ~25 Cloudflare Workers. They're listed, but I didn't open them.</li>
 <li>The Grok Bot details come from the briefs and diagrams written on 10 and 11 Dec. I haven't seen inside Grok Bot itself.</li>
 </ul>
+</section>
+
+<!-- 5 -->
+<section id="b5">
+<h2>5. Gemini's plan: what it would look like</h2>
+<p>Keep Clementine OS as the core and stop building engines. Wire the feeds in, copy Julie's pattern, and switch the rest off or freeze it. The bottom two rows show the one place I'd change it: the order.</p>
+<figure>
+<div class="pane"><svg viewBox="0 0 1000 700" role="img" aria-label="Gemini's plan: your inboxes and Granola feed a living client record in Clementine OS, modelled on Julie at ITS; rules, Jev and earned trust decide; briefs go to Telegram three times a day, yes/no taps on the Today page, Ledger runs invoices and chases, Gmail sends. Old Maddie and Grok Bot 2.0 are switched off, hub and router archived, Orchard and other Workers frozen until 5k a month. Gemini's order switches Maddie off and Gmail on before the feed works; my change reads first and switches Maddie off last.">
+<defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text class="zt" x="20" y="28">WHAT FEEDS IT</text>
+<g class="new"><rect x="20" y="40" width="200" height="70" rx="8"/><text class="h" x="34" y="64">Your inboxes</text><text class="s" x="34" y="82">james@, mo@, maddie@,</text><text class="s" x="34" y="98">penny@, read automatically</text></g>
+<g class="new"><rect x="20" y="122" width="200" height="56" rx="8"/><text class="h" x="34" y="146">Granola meetings</text><text class="s" x="34" y="164">transcripts read in</text></g>
+<g class="ok"><rect x="20" y="190" width="200" height="56" rx="8"/><text class="h" x="34" y="214">Clock: every 15 min</text><text class="s" x="34" y="232">chases, sweeps, briefs</text></g>
+<g class="you"><rect x="20" y="258" width="200" height="56" rx="8"/><text class="h" x="34" y="282">You</text><text class="s" x="34" y="300">yes/no taps, no forms</text></g>
+
+<text class="zt" x="290" y="28">CLEMENTINE OS (KEPT AS THE CORE)</text>
+<rect class="zone" x="280" y="38" width="440" height="336" rx="12"/>
+<g class="new"><rect x="300" y="56" width="400" height="76" rx="8"/><text class="h" x="314" y="80">Living record per client (Julie's pattern)</text><text class="s" x="314" y="100">where it is, who owes what, promises both ways,</text><text class="s" x="314" y="116">last contact, what's slipping, next move</text></g>
+<g class="ok"><rect x="300" y="150" width="120" height="62" rx="8"/><text class="h" x="314" y="174">1. Rules</text><text class="s" x="314" y="194">hard stops</text></g>
+<g class="ok"><rect x="440" y="150" width="120" height="62" rx="8"/><text class="h" x="454" y="174">2. Jev</text><text class="s" x="454" y="194">price, tone, sure?</text></g>
+<g class="ok"><rect x="580" y="150" width="120" height="62" rx="8"/><text class="h" x="594" y="174">3. Trust</text><text class="s" x="594" y="194">10 yeses at 90%</text></g>
+<g class="new"><rect x="300" y="230" width="190" height="56" rx="8"/><text class="h" x="314" y="254">Penny cycle + Ledger</text><text class="s" x="314" y="272">invoice, chase, paid</text></g>
+<g class="ok"><rect x="510" y="230" width="190" height="56" rx="8"/><text class="h" x="524" y="254">Silence sweep</text><text class="s" x="524" y="272">who's gone quiet</text></g>
+<g class="you"><rect x="300" y="302" width="400" height="56" rx="8"/><text class="h" x="314" y="326">Always your tap, never autopilot</text><text class="s" x="314" y="344">prices, scope, bad news, first contact, meetings, money</text></g>
+
+<text class="zt" x="790" y="28">WHAT COMES OUT</text>
+<g class="new"><rect x="790" y="40" width="190" height="70" rx="8"/><text class="h" x="804" y="64">Telegram briefs</text><text class="s" x="804" y="84">09:00, 13:00, 16:30</text><text class="s" x="804" y="100">key to add</text></g>
+<g class="you"><rect x="790" y="122" width="190" height="66" rx="8"/><text class="h" x="804" y="146">Today page</text><text class="s" x="804" y="166">one-line yes/no,</text><text class="s" x="804" y="180">like Julie</text></g>
+<g class="new"><rect x="790" y="200" width="190" height="66" rx="8"/><text class="h" x="804" y="224">Gmail send</text><text class="s" x="804" y="244">out of dry run,</text><text class="s" x="804" y="258">inbox keys added</text></g>
+<g class="new"><rect x="790" y="278" width="190" height="56" rx="8"/><text class="h" x="804" y="302">Ledger</text><text class="s" x="804" y="320">invoices + chases go out</text></g>
+
+<g style="color:var(--ok)">
+<path class="e ok" d="M220 75 H260 V94 H300" marker-end="url(#a5)"/>
+<path class="e ok" d="M220 150 H260 V94"/>
+<path class="e ok" d="M220 218 H260 V150"/>
+</g>
+<g style="color:var(--mut)">
+<path class="e" d="M500 132 V150" marker-end="url(#a5)"/>
+<path class="e" d="M420 181 H440" marker-end="url(#a5)"/>
+<path class="e" d="M560 181 H580" marker-end="url(#a5)"/>
+<path class="e" d="M700 181 H750 V75 H790" marker-end="url(#a5)"/>
+<path class="e" d="M750 155 H790" marker-end="url(#a5)"/>
+<path class="e" d="M750 181 V233 H790" marker-end="url(#a5)"/>
+<path class="e" d="M750 233 V306 H790" marker-end="url(#a5)"/>
+</g>
+<g style="color:var(--you)"><path class="e you" d="M220 286 H260 V330 H300" marker-end="url(#a5)"/></g>
+
+<text class="zt" x="20" y="402">SWITCHED OFF, ARCHIVED OR FROZEN</text>
+<g class="bad"><rect x="20" y="414" width="300" height="66" rx="8"/><text class="h" x="34" y="438">Old Maddie + Grok Bot 2.0</text><text class="s" x="34" y="458">switched off: one record,</text><text class="s" x="34" y="472">one place your yes lands</text></g>
+<g class="bad"><rect x="340" y="414" width="300" height="66" rx="8"/><text class="h" x="354" y="438">hub/ and router/</text><text class="s" x="354" y="458">archived, never deployed</text></g>
+<g class="wait"><rect x="660" y="414" width="320" height="66" rx="8"/><text class="h" x="674" y="438">Orchard + the other ~25 Workers</text><text class="s" x="674" y="458">frozen until Clementine Labs</text><text class="s" x="674" y="472">clears £5k a month</text></g>
+
+<text class="zt" x="20" y="520">THE ORDER OF THE STEPS</text>
+<text class="h" x="20" y="560">Gemini's order</text>
+<g class="ok"><rect x="150" y="536" width="130" height="50" rx="8"/><text class="h" x="160" y="556">1. Freeze builds</text><text class="s" x="160" y="574">no new engines</text></g>
+<g class="bad"><rect x="288" y="536" width="130" height="50" rx="8"/><text class="h" x="298" y="556">2. Maddie off</text><text class="s" x="298" y="574">before feed works</text></g>
+<g class="bad"><rect x="426" y="536" width="130" height="50" rx="8"/><text class="h" x="436" y="556">3. Gmail live</text><text class="s" x="436" y="574">+ Telegram, Ledger</text></g>
+<g class="ok"><rect x="564" y="536" width="130" height="50" rx="8"/><text class="h" x="574" y="556">4. Read inboxes</text><text class="s" x="574" y="574">+ Granola</text></g>
+<g class="ok"><rect x="702" y="536" width="130" height="50" rx="8"/><text class="h" x="712" y="556">5. Julie-style</text><text class="s" x="712" y="574">yes/no briefs</text></g>
+
+<text class="h" x="20" y="624">My change</text>
+<g class="ok"><rect x="150" y="600" width="130" height="50" rx="8"/><text class="h" x="160" y="620">1. Freeze builds</text><text class="s" x="160" y="638">2.0 off now</text></g>
+<g class="ok"><rect x="288" y="600" width="130" height="50" rx="8"/><text class="h" x="298" y="620">2. Read inboxes</text><text class="s" x="298" y="638">+ Granola, no send</text></g>
+<g class="ok"><rect x="426" y="600" width="130" height="50" rx="8"/><text class="h" x="436" y="620">3. Briefs on</text><text class="s" x="436" y="638">Telegram, yes/no</text></g>
+<g class="ok"><rect x="564" y="600" width="130" height="50" rx="8"/><text class="h" x="574" y="620">4. Ledger into</text><text class="s" x="574" y="638">Penny's cycle</text></g>
+<g class="ok"><rect x="702" y="600" width="130" height="50" rx="8"/><text class="h" x="712" y="620">5. Gmail live</text><text class="s" x="712" y="638">once briefs prove</text></g>
+<g class="ok"><rect x="840" y="600" width="130" height="50" rx="8"/><text class="h" x="850" y="620">6. Old Maddie off</text><text class="s" x="850" y="638">last, not first</text></g>
+<text class="s" x="150" y="676">Red = the risk in Gemini's order: Maddie goes before anything replaces her, and sending goes live before the feed is proven.</text>
+</svg></div>
+<figcaption>Dashed green is new wiring. Everything solid already exists. The plan adds no new system: it's the feeds (inboxes, Granola), Julie's per-client record, and three keys (Telegram, Gmail, Ledger). The only disagreement is the order. Gemini's version is the same gate-first mistake on a smaller scale.</figcaption>
+</figure>
 </section>
 </body>
 </html>
