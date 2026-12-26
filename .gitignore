@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.netlify/
+.vercel/
+.env
+.env.*
+*.log
+*.tsbuildinfo
+.DS_Store
+public/__cursor/assets/
